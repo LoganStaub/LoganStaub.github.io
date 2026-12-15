@@ -373,3 +373,4 @@ html:not(.js) .theme{display:none}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
   .rv{opacity:1!important;transform:none!important}
 }
+.nf{min-height:50vh;display:flex;flex-direction:column;justify-content:center}.nf h1{margin-bottom:var(--sp-4)}
