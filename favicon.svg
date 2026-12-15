@@ -1,14 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="1.4 -11.6 65.4 65.4" role="img" aria-label="Logan Staub">
-  <!-- LS in demibold Lucida Sans, the S pulled left so its lower tip joins the
-       foot of the L, then a "sort descending" mark: three blue lines, longest
-       on top, spanning the letters' height.
-       Lucida Sans (Windows) or Lucida Grande (Mac, iOS) is used when installed;
-       a same-color outline thickens the regular weight to demibold.
-       Elsewhere the letters fall back to the system sans-serif. -->
-  <style>@media (prefers-color-scheme: light){.w{fill:#1e2838;stroke:#1e2838}.b{stroke:#35577f}}</style>
-  <g font-family="'Lucida Sans','Lucida Grande','Lucida Sans Unicode',sans-serif" font-size="40" class="w" fill="#f2f4f8" stroke="#f2f4f8" stroke-width=".6" stroke-linejoin="round">
-    <text x="0" y="36">L</text>
-    <text x="19" y="36">S</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="3.9 -29.6 91.2 91.2" role="img" aria-label="Logan Staub">
+  <!-- LS drawn as one continuous stroke: down the L, along its foot, which
+       carries straight on as the bottom of the S, then up through the S.
+       Geometric monoline letters, no font needed, so it looks the same
+       everywhere. To the right, a "sort descending" mark: three blue lines,
+       longest on top, aligned with the top, middle and baseline of the letters. -->
+  <style>@media (prefers-color-scheme: light){.w{stroke:#1e2838}.b{stroke:#35577f}}</style>
+  <g fill="none" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 4V28H31A6 6 0 0 0 31 16H27A6 6 0 0 1 27 4H37" class="w" stroke="#f2f4f8"/>
+    <path d="M47 4H93M47 16H79M47 28H65" class="b" stroke="#a8caff"/>
   </g>
-  <path d="M45 7.6H63M45 21H57M45 34.4H51" fill="none" class="b" stroke="#a8caff" stroke-width="3.8" stroke-linecap="round"/>
 </svg>
