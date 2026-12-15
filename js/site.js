@@ -29,47 +29,66 @@ if(menuBtn&&drawer){
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.classList.contains('open'))setOpen(false,true)});
 }
 
-/* Waves: four layers of ocean in front of the sky. Each path repeats every
-   half of its width, so shifting it by up to one period loops seamlessly.
-   After the load swell (CSS), the offset is a function of scroll position:
-   the water moves while the page scrolls and is still when it stops. */
+/* Waves: a 3D field of dots joined by faint lines, seen in perspective from
+   just above the surface. Heights come from a few overlapping sine waves.
+   On load the field swells up from flat; after that the wave phase is tied
+   to scroll position, so the water moves while the page scrolls and is
+   still when it stops. With reduced motion it is drawn once, still. */
 {
-  const P=1440,H=200;
-  const layers=[ // height, crest color, deep color, amplitude, cycles, speed
-    ['50vh','#5a2f58','#2a2b52',9,2,.12],
-    ['39vh','#4c2c57','#23264a',11,3,.22],
-    ['28vh','#3b2a55','#1b2142',13,2,.36],
-    ['17vh','#2c2650','#151a36',15,3,.55]];
-  const crest=(A,n,ph)=>{
-    let d='';
-    for(let x=0;x<=2*P;x+=16){
-      const t=2*Math.PI*x/P;
-      d+=`${x?' L':'M'}${x} ${(28+A*Math.sin(n*t+ph)+A*.4*Math.sin((n*2+1)*t+ph*1.7)).toFixed(1)}`;
-    }
-    return d;
+  const cv=document.createElement('canvas');
+  cv.className='sea';cv.setAttribute('aria-hidden','true');
+  document.body.prepend(cv);
+  const ctx=cv.getContext('2d');
+  const ROWS=40,Z0=1.8,Z1=40,DX=.6,CAM=1.9;
+  const RGB='169,195,232'; // the slate theme's blue, kept faint
+  let W=0,H=0,dpr=1,amp=calm?1:0,phase=0,swellStart=0,cols=[];
+  const height=(x,z,t)=>.55*Math.sin(.3*x+.5*z+t)+.32*Math.sin(.2*x-.6*z+1.4*t)+.14*Math.sin(.85*x+.3*z+.8*t);
+  const zs=[...Array(ROWS)].map((_,r)=>Z0*Math.pow(Z1/Z0,r/(ROWS-1))); // rows thin out evenly into the distance
+  const size=()=>{
+    dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+    cv.width=W*dpr;cv.height=H*dpr;
+    const half=(W/2+60)*Z1/(H*.85),n=Math.ceil(half/DX);
+    cols=[...Array(2*n+1)].map((_,i)=>(i-n)*DX);
   };
-  const sea=document.createElement('div');
-  sea.className='sea';sea.setAttribute('aria-hidden','true');
-  sea.innerHTML=layers.map(([h,top,deep,A,n],i)=>
-    `<div class="wave" style="--h:${h};--d:${i*.12}s"><svg viewBox="0 0 ${2*P} ${H}" preserveAspectRatio="none"><defs><linearGradient id="wg${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset=".55" stop-color="${deep}"/></linearGradient></defs><path fill="url(#wg${i})" d="${crest(A,n,i*1.3)} L${2*P} ${H} L0 ${H}Z"/><path fill="none" stroke="#ff9a7a" stroke-opacity="${.16+i*.05}" stroke-width="1.5" vector-effect="non-scaling-stroke" d="${crest(A,n,i*1.3)}"/></svg></div>`).join('');
-  document.body.prepend(sea);
-  if(!calm){
-    const svgs=[...sea.querySelectorAll('svg')];
+  const draw=()=>{
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,W,H);
+    const f=H*.85,hz=H*.46,cx=W/2,t=phase;
+    // project every grid point once
+    const P=zs.map(z=>cols.map(x=>{const y=amp*height(x,z,t);return [cx+x*f/z,hz+(CAM-y)*f/z]}));
+    const on=([x,y])=>x>-20&&x<W+20&&y<H+20;
+    for(let r=ROWS-1;r>=0;r--){ // far to near
+      const near=1-r/(ROWS-1),a=.03+.22*near*near,row=P[r],nxt=P[r+1];
+      ctx.beginPath();
+      for(let i=0;i<row.length;i++){
+        const p=row[i];
+        if(i&&(on(p)||on(row[i-1]))){ctx.moveTo(...row[i-1]);ctx.lineTo(...p)} // along the wave
+        if(nxt&&(on(p)||on(nxt[i]))){ctx.moveTo(...nxt[i]);ctx.lineTo(...p)}    // toward the horizon
+      }
+      ctx.strokeStyle=`rgba(${RGB},${(a*.5).toFixed(3)})`;ctx.lineWidth=1;ctx.stroke();
+      ctx.fillStyle=`rgba(${RGB},${a.toFixed(3)})`;
+      const rad=.5+1.4*near;
+      ctx.beginPath();
+      for(const p of row)if(on(p)){ctx.moveTo(p[0]+rad,p[1]);ctx.arc(p[0],p[1],rad,0,6.283)}
+      ctx.fill();
+    }
+  };
+  const scrollPhase=()=>scrollY*.0035;
+  size();
+  if(calm){phase=scrollPhase();draw()}
+  else{
     let queued=false;
-    const move=()=>{
-      queued=false;
-      const y=scrollY,w=innerWidth;
-      svgs.forEach((svg,i)=>{
-        const sp=layers[i][5];
-        const x=-((y*sp)%w);
-        const bob=Math.sin(y/(240+i*70))*(3+i*2.5);
-        svg.style.transform=`translate3d(${x.toFixed(1)}px,${bob.toFixed(1)}px,0)`;
-      });
+    const frame=now=>{
+      if(!swellStart)swellStart=now;
+      const p=Math.min((now-swellStart)/1800,1),e=1-Math.pow(1-p,3);
+      amp=e;phase=scrollPhase()-1.6*(1-e); // rises from flat while rolling forward
+      draw();
+      if(p<1)requestAnimationFrame(frame);
     };
-    addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(move)}},{passive:true});
-    addEventListener('resize',move);
-    move();
+    requestAnimationFrame(frame);
+    addEventListener('scroll',()=>{if(queued||amp<1)return;queued=true;requestAnimationFrame(()=>{queued=false;phase=scrollPhase();draw()})},{passive:true});
   }
+  addEventListener('resize',()=>{size();draw()});
 }
 
 /* Home: highlight the nav link for the section in view */
