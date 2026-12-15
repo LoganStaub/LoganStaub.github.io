@@ -154,6 +154,41 @@ ul.ticks{list-style:none;padding:0;margin:0}
 ul.ticks li{padding:var(--sp-3) 0 var(--sp-3) 26px;border-top:var(--hair) solid var(--border-2);position:relative;font-size:var(--fs-0)}
 ul.ticks li::before{content:"";position:absolute;left:2px;top:20px;width:10px;height:6px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
 
+/* ---------- page frame: skip link, header, footer ---------- */
+.skip{position:absolute;left:var(--sp-4);top:-100px;z-index:100;padding:var(--sp-3) var(--sp-4);border-radius:var(--r-sm);background:var(--accent);color:var(--on-accent);font-weight:500;text-decoration:none}
+.skip:focus{top:var(--sp-3)}
+[id]{scroll-margin-top:84px}
+.site-head{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);border-bottom:var(--hair) solid var(--border)}
+.site-head-in{display:flex;align-items:center;gap:var(--sp-2);max-width:calc(var(--maxw) + 2 * var(--gutter));margin:0 auto;padding:var(--sp-2) var(--gutter);min-height:64px}
+.brand{display:inline-flex;align-items:center;gap:var(--sp-3);margin-right:auto;color:var(--text);text-decoration:none;min-height:44px;border-radius:var(--r-sm)}
+.brand:hover{color:var(--text);text-decoration:none}
+.mark{display:grid;place-items:center;width:40px;height:40px;border-radius:var(--r-sm);border:var(--hair) solid var(--tint-blue-b);background:linear-gradient(145deg,var(--tint-blue),var(--tint-pink));color:var(--accent);font:400 1.05rem/1 var(--font-serif)}
+.brand-name{font:400 var(--fs-1)/1 var(--font-serif)}
+.site-nav ul{display:flex;list-style:none;margin:0;padding:0;gap:2px}
+.site-nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:var(--r-sm);color:var(--text-2);font-size:var(--fs-sm);font-weight:500;text-decoration:none;transition:color var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out)}
+.site-nav a:hover{color:var(--text);background:var(--accent-wash)}
+.site-nav a:active{transform:translateY(1px)}
+.site-nav a[aria-current]{color:var(--accent)}
+.site-nav a[aria-current]::after{content:"";position:absolute;left:12px;right:12px;bottom:8px;height:2px;border-radius:2px;background:var(--accent)}
+.theme{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:var(--r-sm);border:var(--hair) solid var(--border-2);background:var(--surface);color:var(--text);cursor:pointer;transition:border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+.theme:hover{border-color:var(--accent);color:var(--accent)}
+.theme:active{transform:translateY(1px)}
+.theme[aria-pressed="false"] .sun,.theme[aria-pressed="true"] .moon{display:none}
+html:not(.js) .theme{display:none}
+@media(max-width:640px){.brand-name{display:none}}
+@media(max-width:400px){.site-head-in{gap:0}.site-nav a{padding:0 8px}.site-nav a[aria-current]::after{left:8px;right:8px}}
+
+.site-foot{border-top:var(--hair) solid var(--border);padding:var(--sp-7) var(--gutter) var(--sp-6);background:var(--surface)}
+.foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-5) var(--sp-6);align-items:start}
+.foot p{margin:0}
+.foot-name{font:400 var(--fs-2)/1.2 var(--font-serif)}
+.foot-sub{color:var(--text-2);font-size:var(--fs-sm)}
+.foot-links{display:flex;flex-wrap:wrap;gap:var(--sp-2);list-style:none;margin:0;padding:0}
+.foot-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--sp-4);border-radius:var(--r-sm);border:var(--hair) solid var(--border-2);background:var(--surface);color:var(--text);font-size:var(--fs-sm);font-weight:500;text-decoration:none;transition:border-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+.foot-links a:hover{border-color:var(--accent);color:var(--accent)}
+.foot-meta{grid-column:1/-1;padding-top:var(--sp-5);border-top:var(--hair) solid var(--border);font:400 var(--fs-xs)/1.6 var(--font-mono);color:var(--text-3)}
+@media(max-width:700px){.foot{grid-template-columns:1fr}}
+
 /* ---------- home ---------- */
 .home{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);align-items:center;padding:clamp(16px,4vh,48px) var(--gutter);max-width:1400px;margin:0 auto}
 .sky{display:none}

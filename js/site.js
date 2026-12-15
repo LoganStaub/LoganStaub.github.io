@@ -4,6 +4,22 @@ const $=id=>document.getElementById(id);
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+/* Theme toggle: follows the system until the visitor picks, then remembers */
+const root=document.documentElement,tb=$('theme');
+if(tb){
+  const mq=matchMedia('(prefers-color-scheme: dark)');
+  const cur=()=>root.dataset.theme||(mq.matches?'dark':'light');
+  const sync=()=>tb.setAttribute('aria-pressed',String(cur()==='dark'));
+  tb.addEventListener('click',()=>{
+    const next=cur()==='dark'?'light':'dark';
+    root.dataset.theme=next;
+    try{localStorage.setItem('theme',next)}catch(e){}
+    sync();
+  });
+  mq.addEventListener('change',sync);
+  sync();
+}
+
 /* Profile photo: fall back to initials until img/profile.jpg exists */
 const ph=document.querySelector('.photo img');
 if(ph){const miss=()=>{ph.remove()};ph.addEventListener('error',miss);if(ph.complete&&!ph.naturalWidth)miss();}
