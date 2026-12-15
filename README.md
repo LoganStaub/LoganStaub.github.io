@@ -12,12 +12,13 @@ Plain HTML, CSS and JavaScript. No build step and no dependencies.
 | `contact.html` | Redirects to `index.html#contact` (keeps old links working) |
 | `404.html` | Shown by GitHub Pages for missing pages |
 | `css/site.css` | All styles. Design tokens (colors, type scale, spacing, radii, motion) are at the top in `:root` |
-| `js/site.js` | Theme toggle, active nav, scroll reveal, carousel, ERD tabs, copy buttons |
-| `fonts/` | Self-hosted Inter, JetBrains Mono and Libre Caslon (OFL) |
+| `js/site.js` | Active nav, scroll reveal, carousel, ERD tabs, copy buttons |
+| `fonts/` | Self-hosted Inter, JetBrains Mono, Space Mono and Unbounded (OFL) |
 | `TODO.md` | Content still needed. Search the HTML for `TODO(content)` |
 
 ## Changing the look
-- **Colors:** edit the light values in `:root`. The dark values appear twice below them (once for the system setting, once for the toggle), so change both copies.
+- **Colors:** there is one theme; edit the color values in `:root`. Keep text and accent at 4.5:1 contrast or better against the backgrounds and tints.
+- **Display font:** `--font-display` (name, headings, nav brand) is Space Mono. To preview Unbounded instead, open any page with `?font=unbounded`; your browser remembers it until you open a page with `?font=mono`. Visitors always get Space Mono. Remove the preview (the inline script in each page head and the `data-font` rule in `site.css`) once a font is picked.
 - **Type sizes:** `--fs-*`. **Spacing:** `--sp-*`. **Corners:** `--r`, `--r-sm`. **Motion:** `--dur-*` and `--ease-*`.
 
 ## Checking performance and accessibility

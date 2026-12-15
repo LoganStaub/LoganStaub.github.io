@@ -6,8 +6,7 @@
 <title>Logan Staub · Backend, data and security</title>
 <meta name="description" content="Logan Staub, Information Systems student at BYU Marriott School. I design databases, build the server side of web apps and lock them down, with a focus on data analytics and healthcare IS.">
 <link rel="canonical" href="https://loganstaub.github.io/">
-<meta name="theme-color" content="#fbf4ee" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#12151c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#2a3140">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -23,9 +22,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- TODO(content): add your LinkedIn URL to "sameAs" once it is real -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Logan Staub","url":"https://loganstaub.github.io/","image":"https://loganstaub.github.io/img/og.jpg","jobTitle":"Information Systems student","description":"Backend and security-minded web developer focused on data analytics and healthcare IS.","alumniOf":{"@type":"CollegeOrUniversity","name":"Brigham Young University"},"knowsAbout":["PostgreSQL","SQL","Node.js","Express","AWS","Web application security","Data analytics","Healthcare information systems"],"sameAs":["https://github.com/LoganStaub"]}</script>
-<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>document.documentElement.classList.add('js');/* Font preview, TODO: remove once a font is picked. ?font=unbounded or ?font=mono, remembered in this browser */try{var f=new URLSearchParams(location.search).get('font');if(f==='unbounded'||f==='mono')localStorage.setItem('font',f);if(localStorage.getItem('font')==='unbounded')document.documentElement.dataset.font='unbounded'}catch(e){}</script>
 <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/libre-caslon-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/space-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
@@ -41,10 +40,6 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
-    <button class="theme" id="theme" type="button" aria-label="Dark theme" aria-pressed="false">
-      <svg class="moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-      <svg class="sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
   </div>
 </header>
 <main id="main">
@@ -57,7 +52,6 @@
           <div class="photo"><span aria-hidden="true">LS</span></div>
           <div class="id-text">
             <h1 id="hero-name">Logan Staub</h1>
-            <p class="open">Open to internships and entry-level roles</p>
           </div>
         </div>
         <!-- TODO(content): value proposition. This draft only restates what the site already says; replace it with your own sentence (TODO.md). -->
@@ -189,7 +183,7 @@
       <li><a href="https://github.com/LoganStaub">GitHub</a></li>
       <li><a href="resume.html">Resume</a></li>
     </ul>
-    <p class="foot-meta">© 2026 Logan Staub · Hand-written HTML, CSS and JavaScript, hosted on GitHub Pages · <a href="#top">Back to top</a></p>
+    <p class="foot-meta">© 2026 Logan Staub · Hosted on GitHub Pages · <a href="#top">Back to top</a></p>
   </div>
 </footer>
 <script src="js/site.js"></script>
