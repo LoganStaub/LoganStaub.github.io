@@ -8,7 +8,7 @@ Everything below shows up on the site as a placeholder or a draft. Search the HT
 - [ ] Remove the "placeholders until real ones are added" line in the contact section.
 
 ## Files
-- [ ] **Headshot.** Save a square photo (at least 400×400) as `img/profile.jpg`, then add the `<img>` inside `.photo` in `index.html` (the exact tag is in the comment there).
+- [x] **Headshot.** Added as `img/profile.webp` (4:5 crop, semi-transparent background kept, metadata stripped) beside the home page tagline.
 - [ ] **Resume PDF.** Save it as `resume.pdf` in the repo root, then unhide the "Download PDF" button on `resume.html`.
 
 ## Writing (drafts are on the site now; rewrite in your own words)
