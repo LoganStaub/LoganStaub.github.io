@@ -55,12 +55,12 @@ const root=document.documentElement;
   if(calm){phase=scrollPhase();draw()}
   else{
     let queued=false;
-    // On the home page the swell lasts as long as the tagline's line-by-line
-    // entrance (css: 150ms + 3 x 120ms delay + 2.2s line), then the water stops.
-    const intro=!!document.querySelector('.tagline .line'),DUR=intro?2710:1800,ROLL=intro?3.2:1.6;
+    // On the home page the swell outlasts the tagline's entrance (css: 150ms
+    // + 3 x 120ms delay + 2.2s line = 2.7s), then coasts to a long, gentle stop.
+    const intro=!!document.querySelector('.tagline .line'),DUR=intro?4600:1800,ROLL=intro?4.4:1.6,BRAKE=intro?2.4:1;
     const frame=now=>{
       if(!swellStart)swellStart=now;
-      const p=Math.min((now-swellStart)/DUR,1),e=1-Math.pow(1-p,3),roll=Math.sin(p*Math.PI/2);
+      const p=Math.min((now-swellStart)/DUR,1),e=1-Math.pow(1-p,3),roll=intro?1-Math.pow(1-p,BRAKE):Math.sin(p*Math.PI/2);
       amp=e;phase=scrollPhase()-ROLL*(1-roll); // rises from flat while rolling forward, easing to a stop
       draw();
       if(p<1)requestAnimationFrame(frame);
