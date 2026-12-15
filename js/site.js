@@ -55,10 +55,13 @@ const root=document.documentElement;
   if(calm){phase=scrollPhase();draw()}
   else{
     let queued=false;
+    // On the home page the swell lasts as long as the tagline's line-by-line
+    // entrance (css: 150ms + 3 x 120ms delay + 2.2s line), then the water stops.
+    const intro=!!document.querySelector('.tagline .line'),DUR=intro?2710:1800,ROLL=intro?3.2:1.6;
     const frame=now=>{
       if(!swellStart)swellStart=now;
-      const p=Math.min((now-swellStart)/1800,1),e=1-Math.pow(1-p,3);
-      amp=e;phase=scrollPhase()-1.6*(1-e); // rises from flat while rolling forward
+      const p=Math.min((now-swellStart)/DUR,1),e=1-Math.pow(1-p,3),roll=Math.sin(p*Math.PI/2);
+      amp=e;phase=scrollPhase()-ROLL*(1-roll); // rises from flat while rolling forward, easing to a stop
       draw();
       if(p<1)requestAnimationFrame(frame);
     };
@@ -125,8 +128,7 @@ if(!calm&&'IntersectionObserver' in window){
   const groups=['.sec-head','.bento','.glance','.bio','.links','.brief','.nums','.built','.show','.duo','.grid2','.exp','.sk','.next .wrap'];
   const items=[];
   document.querySelectorAll(groups.join(',')).forEach(g=>{
-    if(g.closest('.hero-card'))return;
-    const kids=g.matches('.sec-head,.bio,.links,.show,.nums')?[g]:[...g.children];
+        const kids=g.matches('.sec-head,.bio,.links,.show,.nums')?[g]:[...g.children];
     kids.forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--i',Math.min(i,5));items.push(el)});
   });
   const rio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');rio.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'});
