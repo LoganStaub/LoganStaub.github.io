@@ -30,30 +30,41 @@
   </div>
 </header>
 <main id="main">
-  <section class="band"><div class="wrap">
+  <section class="band case-top" aria-labelledby="case-h"><div class="wrap">
     <div class="head">
       <div>
-        <span class="tag">Featured project · INTEX capstone · Team of four</span>
-        <h1 style="font-size:clamp(34px,4.6vw,54px)">SRCA website, CRM and offline field app</h1>
-        <p class="lede" style="margin-top:14px">One system for a non-profit in the Solomon Islands: a public site that shows donors where the money goes, a lite CRM for staff, and a phone app that records field visits in villages with no signal.</p>
+        <span class="kicker">Case study · INTEX capstone · Team of four</span>
+        <h1 id="case-h">SRCA website, CRM and offline field app</h1>
+        <p class="labels"><span>Backend</span><span>Database</span><span>Security</span><span>Cloud</span></p>
       </div>
       <div>
-        <div class="chips"><span>Node.js</span><span>Express 5</span><span>PostgreSQL</span><span>Knex</span><span>EJS</span><span>bcrypt</span><span>TOTP MFA</span><span>AWS</span><span>Claude API</span></div>
+        <ul class="chips" aria-label="Tech used"><li>Node.js</li><li>Express 5</li><li>PostgreSQL</li><li>Knex</li><li>EJS</li><li>bcrypt</li><li>TOTP MFA</li><li>AWS</li><li>Claude API</li></ul>
         <p class="note">Hosting has ended. Screens below were captured from a local run with demo data.</p>
+        <!-- TODO(content): if the code is public, add <a class="btn" href="https://github.com/...">Code on GitHub</a> here (TODO.md) -->
       </div>
     </div>
 
+    <dl class="brief">
+      <div><dt>Problem</dt><dd>A non-profit in the Solomon Islands needed one system: a public site that shows donors where the money goes, a lite CRM for staff, and a phone app that records field visits in villages with no signal.</dd></div>
+      <div><dt>My role</dt><dd>I owned the backend, the database and the security: the PostgreSQL schema, the Express server, and two-step sign-in with encrypted secrets. The field app, CRM interface, page design and AWS deployment were team work.</dd></div>
+      <div><dt>Stack</dt><dd>Node.js and Express 5 with EJS templates, PostgreSQL through Knex migrations, deployed on AWS (Elastic Beanstalk, RDS, S3).</dd></div>
+    </dl>
+
     <div class="nums">
-      <div><b data-n="44">44</b><span>database tables</span></div>
-      <div><b data-n="149">149</b><span>server routes</span></div>
-      <div><b data-n="16">16</b><span>schema migrations</span></div>
-      <div><b data-n="76">76</b><span>page templates</span></div>
+      <div><b>44</b><span>database tables</span></div>
+      <div><b>149</b><span>server routes</span></div>
+      <div><b>16</b><span>schema migrations</span></div>
+      <div><b>76</b><span>page templates</span></div>
     </div>
     <p class="note">The whole system, counted from the codebase.</p>
+  </div></section>
 
+  <section class="band case-sec" aria-labelledby="built-h"><div class="wrap">
+    <span class="kicker">01 · What I built</span>
+    <h2 id="built-h">Backend, database and security</h2>
     <div class="built">
       <article class="tile">
-        <span class="tag">My work</span>
+        <p class="labels"><span>Backend</span><span>Database</span></p>
         <h3>Backend and database</h3>
         <ul class="ticks">
           <li>PostgreSQL schema and its entity relationship diagrams, built up through Knex migrations</li>
@@ -63,7 +74,7 @@
         </ul>
       </article>
       <article class="tile">
-        <span class="tag">My work</span>
+        <p class="labels"><span>Security</span></p>
         <h3>Security and sign-in</h3>
         <ul class="ticks">
           <li>Passwords hashed with bcrypt; TOTP two-step sign-in with 10 one-time recovery codes</li>
@@ -74,34 +85,38 @@
         </ul>
       </article>
     </div>
-    <p class="team">The offline field app, CRM interface, page design and AWS deployment were built together with my three teammates.</p>
+  </div></section>
 
+  <section class="band case-sec" aria-labelledby="tour-h"><div class="wrap">
     <div class="show">
       <div class="showhead">
-        <h3>A tour of the app</h3>
-        <div class="ctl"><button id="prev" aria-label="Previous screen">&#8592;</button><span id="count">1 / 8</span><button id="next" aria-label="Next screen">&#8594;</button></div>
+        <div><span class="kicker">02 · The product</span><h2 id="tour-h">A tour of the app</h2></div>
+        <div class="ctl"><button type="button" id="prev" aria-label="Previous screen">&#8592;</button><span id="count" aria-live="polite">1 / 8</span><button type="button" id="next" aria-label="Next screen">&#8594;</button></div>
       </div>
       <div class="frame">
-        <div class="bar"><i></i><i></i><i></i><div class="url" id="url">srca · /</div></div>
-        <div class="car" id="car" tabindex="0" aria-label="Screenshots of the SRCA app"></div>
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><div class="url" id="url">srca · /</div></div>
+        <div class="car" id="car" tabindex="0" role="region" aria-label="Screenshots of the SRCA app; use the arrow keys to move between them"></div>
       </div>
       <div class="cap" id="cap"></div>
       <div class="thumbs" id="thumbs"></div>
     </div>
+  </div></section>
 
+  <section class="band case-sec" aria-labelledby="erd-h"><div class="wrap">
+    <span class="kicker">03 · Under the hood</span>
     <div class="duo">
-      <div>
-        <h3>Database design</h3>
-        <p class="lede" style="font-size:16px;margin-top:8px">Entity relationship diagrams for two parts of the schema. Open one to see it full size.</p>
-        <div class="tabs" id="tabs">
-          <button class="on" id="tab-crm" data-src="img/erd-crm.jpg" data-alt="ERD of the users, contacts, inquiries, donations and notes tables">Contacts and CRM</button>
-          <button id="tab-grants" data-src="img/erd-grants.jpg" data-alt="ERD of the university problems, applications, milestones and scoring tables">University grants</button>
+      <div id="erd">
+        <h2 id="erd-h">Database design</h2>
+        <p class="lede">Entity relationship diagrams for two parts of the schema. Open one to see it full size.</p>
+        <div class="tabs" id="tabs" role="group" aria-label="Choose a diagram">
+          <button type="button" class="on" aria-pressed="true" id="tab-crm" data-src="img/erd-crm.jpg" data-alt="ERD of the users, contacts, inquiries, donations and notes tables">Contacts and CRM</button>
+          <button type="button" aria-pressed="false" id="tab-grants" data-src="img/erd-grants.jpg" data-alt="ERD of the university problems, applications, milestones and scoring tables">University grants</button>
         </div>
-        <a class="erd" id="erd" href="img/erd-crm.jpg"><img id="erdimg" src="img/erd-crm.jpg" alt="ERD of the users, contacts, inquiries, donations and notes tables"></a>
+        <a class="erd" id="erd-link" href="img/erd-crm.jpg"><img id="erdimg" src="img/erd-crm.jpg" width="1800" height="1174" loading="lazy" alt="ERD of the users, contacts, inquiries, donations and notes tables"></a>
       </div>
       <div>
-        <h3>How it was deployed</h3>
-        <p class="lede" style="font-size:16px;margin-top:8px">While it was live, the app ran on AWS in Sydney.</p>
+        <h2>How it was deployed</h2>
+        <p class="lede">While it was live, the app ran on AWS in Sydney.</p>
         <table class="aws"><tbody>
           <tr><td>App servers</td><td>Elastic Beanstalk, one to two servers across Availability Zones behind an HTTPS load balancer</td></tr>
           <tr><td>Database</td><td>RDS for PostgreSQL 17 in a private subnet, TLS required</td></tr>
@@ -114,21 +129,32 @@
     </div>
   </div></section>
 
-  <section class="band alt"><div class="wrap">
-    <h2>More projects</h2>
-    <p class="lede">Smaller builds where I practice the fundamentals: clean schemas, server-rendered pages and sessions.</p>
+  <!-- TODO(content): fill in both paragraphs, then remove "hidden" so this section shows (TODO.md) -->
+  <section class="band case-sec" aria-labelledby="out-h" hidden><div class="wrap split">
+    <div><span class="kicker">04 · Looking back</span><h2 id="out-h">Outcome and lessons</h2></div>
+    <dl class="brief brief-1">
+      <div><dt>Outcome</dt><dd>TODO: what happened after launch (users, reports processed, time saved, what the client said).</dd></div>
+      <div><dt>What I'd do differently</dt><dd>TODO: one or two concrete things you'd change next time.</dd></div>
+    </dl>
+  </div></section>
+
+  <section class="band alt" aria-labelledby="more-h"><div class="wrap">
+    <span class="kicker">More projects</span>
+    <h2 id="more-h">Smaller builds</h2>
+    <p class="lede">Where I practice the fundamentals: clean schemas, server-rendered pages and sessions.</p>
     <div class="grid2">
       <article class="tile">
-        <span class="tag">Web development</span>
+        <p class="labels"><span>Web</span><span>Database</span></p>
         <h3>Country Catalog</h3>
         <p>A full-stack CRUD app for a catalog of countries, their capitals, populations and best-known sites, with a sign-in page, add and edit forms and a map view. The PostgreSQL schema enforces its own rules, such as identity keys and non-negative populations.</p>
-        <div class="chips"><span>Express 5</span><span>EJS</span><span>Knex</span><span>PostgreSQL</span><span>Sessions</span></div>
+        <!-- TODO(content): add a GitHub link if the repo is public (TODO.md) -->
+        <ul class="chips" aria-label="Tech used"><li>Express 5</li><li>EJS</li><li>Knex</li><li>PostgreSQL</li><li>Sessions</li></ul>
       </article>
       <article class="tile">
-        <span class="tag">Product management</span>
+        <p class="labels"><span>Backend</span><span>Product</span></p>
         <h3>Class app project</h3>
         <p>Built the backend of a team app while a teammate built the frontend, working from a product requirements document, user personas and MoSCoW priorities, run in Scrum sprints.</p>
-        <div class="chips"><span>Backend</span><span>PRD</span><span>Personas</span><span>Scrum</span></div>
+        <ul class="chips" aria-label="Methods used"><li>Backend</li><li>PRD</li><li>Personas</li><li>Scrum</li></ul>
       </article>
     </div>
   </div></section>

@@ -98,8 +98,8 @@ if(car&&window.SHOTS){
 const tabs=$('tabs');
 if(tabs){
   tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-    tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
-    $('erd').href=b.dataset.src;$('erdimg').src=b.dataset.src;$('erdimg').alt=b.dataset.alt});
+    tabs.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b))});
+    $('erd-link').href=b.dataset.src;$('erdimg').src=b.dataset.src;$('erdimg').alt=b.dataset.alt});
 }
 
 /* Count-up figures (final values are already in the HTML) */

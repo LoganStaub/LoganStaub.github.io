@@ -32,8 +32,11 @@
 <main id="main">
   <section class="band pagehead"><div class="wrap exp">
     <div>
-      <h1>Resume</h1>
-      <p class="lede" style="margin-top:12px">Work in analytics, and coursework that covers the whole product lifecycle from problem discovery to deployment.</p>
+      <span class="kicker">Resume</span>
+      <h1>Experience, education and skills</h1>
+      <p class="lede">Work in analytics, and coursework that covers the whole product lifecycle from problem discovery to deployment.</p>
+      <!-- TODO(content): add resume.pdf to the repo root, then remove "hidden" (TODO.md) -->
+      <p hidden><a class="btn fill" href="resume.pdf" download>Download PDF <span class="arr" aria-hidden="true">&#8595;</span></a></p>
     </div>
     <div>
       <div class="job"><div class="when">Current</div><div><h3>Analytics department</h3><div class="org">Brigham Young University</div><p>Analyze university data to understand what is happening and report findings that inform decisions.</p></div></div>
@@ -42,8 +45,8 @@
     </div>
   </div></section>
 
-  <section class="band"><div class="wrap">
-    <h2>Skills</h2>
+  <section class="band" aria-labelledby="skills-h"><div class="wrap">
+    <h2 id="skills-h">Skills</h2>
     <p class="lede">The tools I have shipped with, grouped by where they sit in the stack.</p>
     <div class="sk">
       <div class="tile"><h3>Backend</h3><ul><li>Node.js</li><li>Express</li><li>REST routes</li><li>EJS</li><li>Background jobs</li></ul></div>
