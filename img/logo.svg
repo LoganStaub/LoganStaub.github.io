@@ -1,8 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0.3 10.7 69.2 26.8" role="img" aria-label="Logan Staub">
-  <!-- LS in bold Courier New, then a "sort descending" mark: three lines,
-       longest on top, spanning the letters' height at their stroke weight.
-       The letters use the visitor's installed Courier New (Mac, Windows, iOS);
-       elsewhere they fall back to Courier or the system monospace. -->
-  <text x="0" y="36" font-family="'Courier New',Courier,monospace" font-weight="700" font-size="40"><tspan fill="#f2f4f8">L</tspan><tspan fill="#a8caff">S</tspan></text>
-  <path d="M51.5 13.7H66.5M51.5 24.1H61.5M51.5 34.5H56.5" fill="none" stroke="#f2f4f8" stroke-width="4" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1.4 4.2 65.4 33.8" role="img" aria-label="Logan Staub">
+  <!-- LS in demibold Lucida Sans, the S pulled left so its lower tip joins the
+       foot of the L, then a "sort descending" mark: three blue lines, longest
+       on top, spanning the letters' height.
+       Lucida Sans (Windows) or Lucida Grande (Mac, iOS) is used when installed;
+       a same-color outline thickens the regular weight to demibold.
+       Elsewhere the letters fall back to the system sans-serif. -->
+  <g font-family="'Lucida Sans','Lucida Grande','Lucida Sans Unicode',sans-serif" font-size="40" fill="#f2f4f8" stroke="#f2f4f8" stroke-width=".6" stroke-linejoin="round">
+    <text x="0" y="36">L</text>
+    <text x="19" y="36">S</text>
+  </g>
+  <path d="M45 7.6H63M45 21H57M45 34.4H51" fill="none" stroke="#a8caff" stroke-width="3.8" stroke-linecap="round"/>
 </svg>
