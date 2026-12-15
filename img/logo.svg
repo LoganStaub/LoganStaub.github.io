@@ -3,8 +3,16 @@
        carries on as the bottom of the S, up through the S, and out of its top
        into the first line of a "sort descending" mark (three lines, longest on
        top, aligned with the top, middle and baseline of the letters).
-       Geometric monoline drawing, no font, so it looks the same everywhere. -->
-  <g fill="none" stroke="#f2f4f8" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+       Colored with a gradient from indigo (bottom left) to very light blue
+       (top right). Geometric monoline drawing, no font, so it looks the same
+       everywhere. -->
+  <defs>
+    <linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="3.9" y1="30.1" x2="83.1" y2="1.9">
+      <stop class="s1" offset="0" stop-color="#6f63f2"/>
+      <stop class="s2" offset="1" stop-color="#dcebff"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#lg)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M6 4V28H31A6 6 0 0 0 31 16H27A6 6 0 0 1 27 4H81"/>
     <path d="M47 16H71M47 28H61"/>
   </g>
