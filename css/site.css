@@ -175,7 +175,7 @@ ul.ticks li::before{content:"";position:absolute;left:2px;top:20px;width:10px;he
 .theme:active{transform:translateY(1px)}
 .theme[aria-pressed="false"] .sun,.theme[aria-pressed="true"] .moon{display:none}
 html:not(.js) .theme{display:none}
-@media(max-width:640px){.brand-name{display:none}}
+@media(max-width:640px){.brand-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 @media(max-width:400px){.site-head-in{gap:0}.site-nav a{padding:0 8px}.site-nav a[aria-current]::after{left:8px;right:8px}}
 
 .site-foot{border-top:var(--hair) solid var(--border);padding:var(--sp-7) var(--gutter) var(--sp-6);background:var(--surface)}
