@@ -24,7 +24,7 @@ const root=document.documentElement;
     dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
     cv.width=W*dpr;cv.height=H*dpr;
     const half=(W/2+60)*Z1/(H*.85),n=Math.ceil(half/DX);
-    cols=[...Array(2*n+1)].map((_,i)=>(i-n)*DX);
+    cols=[...Array(2*n+2)].map((_,i)=>(i-n-.5)*DX); // offset half a step so no line runs down the centre of the screen
   };
   const draw=()=>{
     ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -34,7 +34,7 @@ const root=document.documentElement;
     const P=zs.map(z=>cols.map(x=>{const y=amp*height(x,z,t);return [cx+x*f/z,hz+(CAM-y)*f/z]}));
     const on=([x,y])=>x>-20&&x<W+20&&y<H+20;
     for(let r=ROWS-1;r>=0;r--){ // far to near
-      const near=1-r/(ROWS-1),a=.05+.38*near*near,row=P[r],nxt=P[r+1];
+      const near=1-r/(ROWS-1),a=.065+.47*near*near,row=P[r],nxt=P[r+1];
       ctx.beginPath();
       for(let i=0;i<row.length;i++){
         const p=row[i];
@@ -42,7 +42,7 @@ const root=document.documentElement;
         if(nxt&&(on(p)||on(nxt[i]))){ctx.moveTo(...nxt[i]);ctx.lineTo(...p)}    // toward the horizon
       }
       const tint=k=>{const g=ctx.createLinearGradient(0,0,W,0);g.addColorStop(0,`rgba(${ROSE},${k.toFixed(3)})`);g.addColorStop(1,`rgba(${BLUE},${k.toFixed(3)})`);return g};
-      ctx.strokeStyle=tint(a*.6);ctx.lineWidth=1;ctx.stroke();
+      ctx.strokeStyle=tint(a*.68);ctx.lineWidth=1;ctx.stroke();
       ctx.fillStyle=tint(a);
       const rad=.5+1.4*near;
       ctx.beginPath();
@@ -69,6 +69,23 @@ const root=document.documentElement;
     addEventListener('scroll',()=>{if(queued||amp<1)return;queued=true;requestAnimationFrame(()=>{queued=false;phase=scrollPhase();draw()})},{passive:true});
   }
   addEventListener('resize',()=>{size();draw()});
+}
+
+/* Top bar: hide it while scrolling down, show it again on any scroll up or near the top */
+const head=document.querySelector('.site-head');
+if(head){
+  let lastY=scrollY,ticking=false;
+  addEventListener('scroll',()=>{
+    if(ticking)return;ticking=true;
+    requestAnimationFrame(()=>{
+      const y=scrollY,dy=y-lastY;
+      if(y<=head.offsetHeight)head.classList.remove('away');      // near the top: always shown
+      else if(dy>4)head.classList.add('away');                    // scrolling down
+      else if(dy<-4)head.classList.remove('away');                // scrolling up
+      if(Math.abs(dy)>4)lastY=y;
+      ticking=false;
+    });
+  },{passive:true});
 }
 
 /* Home: highlight the nav link for the section in view */

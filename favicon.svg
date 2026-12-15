@@ -3,18 +3,13 @@
        carries on as the bottom of the S, up through the S, and out of its top
        into the first line of a "sort descending" mark (three lines, longest on
        top, aligned with the top, middle and baseline of the letters).
-       Colored with a gradient from coral-rose (bottom left) to the site's
-       light blue (top right). Geometric monoline drawing, no font, so it looks the same
+       The LS and the top line are white; the two shorter lines are the
+       site's light blue (#a8caff). On light browser chrome they switch to
+       dark slate and a deeper blue so the icon stays visible. Geometric monoline drawing, no font, so it looks the same
        everywhere. -->
-  <style>@media (prefers-color-scheme: light){.s1{stop-color:#b3475b}.s2{stop-color:#35577f}}</style>
-  <defs>
-    <linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="2.9" y1="31.1" x2="84.1" y2="0.9">
-      <stop class="s1" offset="0" stop-color="#dd6b7d"/>
-      <stop class="s2" offset="1" stop-color="#a8caff"/>
-    </linearGradient>
-  </defs>
-  <g fill="none" stroke="url(#lg)" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M6 4V28H31A6 6 0 0 0 31 16H27A6 6 0 0 1 27 4H81"/>
-    <path d="M47 16H71M47 28H61"/>
+  <style>.ls{stroke:#fff}.ln{stroke:#a8caff}@media (prefers-color-scheme: light){.ls{stroke:#2a3140}.ln{stroke:#35577f}}</style>
+  <g fill="none" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round">
+    <path class="ls" d="M6 4V28H31A6 6 0 0 0 31 16H27A6 6 0 0 1 27 4H81"/>
+    <path class="ln" d="M47 16H71M47 28H61"/>
   </g>
 </svg>
