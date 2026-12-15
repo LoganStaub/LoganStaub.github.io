@@ -19,7 +19,7 @@ Plain HTML, CSS and JavaScript. No build step and no dependencies.
 
 ## Changing the look
 - **Colors:** one mid-tone slate theme in `:root`. Keep text and accent at 4.5:1 contrast or better against the backgrounds.
-- **Waves:** a 3D grid of dots and lines drawn on a canvas by `js/site.js`. Tune `ROWS`, `DX` (dot spacing), `CAM` (camera height), the `height()` sine mix and `RGB` (dot color). The waves move only while the page scrolls, and not at all with reduced motion turned on.
+- **Waves:** a 3D grid of dots and lines drawn on a canvas by `js/site.js`. Tune `ROWS`, `DX` (dot spacing), `CAM` (camera height), the `height()` sine mix and `ROSE`/`BLUE` (dot colors, left to right). The waves move only while the page scrolls, and not at all with reduced motion turned on.
 - **Type sizes:** `--fs-*`. **Spacing:** `--sp-*`. **Corners:** `--r`, `--r-sm`. **Motion:** `--dur-*` and `--ease-*`.
 
 ## Checking performance and accessibility

@@ -15,7 +15,8 @@ const root=document.documentElement;
   document.body.prepend(cv);
   const ctx=cv.getContext('2d');
   const ROWS=40,Z0=1.8,Z1=40,DX=.6,CAM=1.9;
-  const RGB='169,195,232'; // the slate theme's blue, kept faint
+  // colors follow the logo: coral-rose on the left to light blue on the right, kept faint
+  const ROSE='221,107,125',BLUE='168,202,255';
   let W=0,H=0,dpr=1,amp=calm?1:0,phase=0,swellStart=0,cols=[];
   const height=(x,z,t)=>.55*Math.sin(.3*x+.5*z+t)+.32*Math.sin(.2*x-.6*z+1.4*t)+.14*Math.sin(.85*x+.3*z+.8*t);
   const zs=[...Array(ROWS)].map((_,r)=>Z0*Math.pow(Z1/Z0,r/(ROWS-1))); // rows thin out evenly into the distance
@@ -40,8 +41,9 @@ const root=document.documentElement;
         if(i&&(on(p)||on(row[i-1]))){ctx.moveTo(...row[i-1]);ctx.lineTo(...p)} // along the wave
         if(nxt&&(on(p)||on(nxt[i]))){ctx.moveTo(...nxt[i]);ctx.lineTo(...p)}    // toward the horizon
       }
-      ctx.strokeStyle=`rgba(${RGB},${(a*.5).toFixed(3)})`;ctx.lineWidth=1;ctx.stroke();
-      ctx.fillStyle=`rgba(${RGB},${a.toFixed(3)})`;
+      const tint=k=>{const g=ctx.createLinearGradient(0,0,W,0);g.addColorStop(0,`rgba(${ROSE},${k.toFixed(3)})`);g.addColorStop(1,`rgba(${BLUE},${k.toFixed(3)})`);return g};
+      ctx.strokeStyle=tint(a*.5);ctx.lineWidth=1;ctx.stroke();
+      ctx.fillStyle=tint(a);
       const rad=.5+1.4*near;
       ctx.beginPath();
       for(const p of row)if(on(p)){ctx.moveTo(p[0]+rad,p[1]);ctx.arc(p[0],p[1],rad,0,6.283)}
