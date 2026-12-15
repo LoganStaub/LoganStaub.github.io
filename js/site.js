@@ -42,9 +42,9 @@ const car=$('car');
 if(car&&window.SHOTS){
   const shots=window.SHOTS;
   car.innerHTML=shots.map(([f,,t,,,ph],i)=>ph
-    ?`<figure class="slide phone"><div><img src="img/${f}.jpg" alt="${t} screen" loading="lazy"></div></figure>`
-    :`<figure class="slide"><img src="img/${f}.jpg" alt="${t} screen" ${i?'loading="lazy"':''}></figure>`).join('');
-  $('thumbs').innerHTML=shots.map(([f,,t],i)=>`<button id="th-${i}" aria-label="Show ${t}"><img src="img/${f}.jpg" alt="" loading="lazy"></button>`).join('');
+    ?`<figure class="slide phone"><div><img src="img/${f}-sm.webp" srcset="img/${f}-sm.webp 390w, img/${f}.webp 780w" sizes="360px" width="780" height="1688" alt="${t} screen" loading="lazy" decoding="async"></div></figure>`
+    :`<figure class="slide"><img src="img/${f}-sm.webp" srcset="img/${f}-sm.webp 720w, img/${f}.webp 1440w" sizes="(min-width: 1300px) 1200px, 92vw" width="1440" height="900" alt="${t} screen" ${i?'loading="lazy" ':''}decoding="async"></figure>`).join('');
+  $('thumbs').innerHTML=shots.map(([f,,t],i)=>`<button type="button" id="th-${i}" aria-label="Show ${t}"><img src="img/${f}-thumb.webp" width="184" height="116" alt="" loading="lazy" decoding="async"></button>`).join('');
   let cur=0,lock=0,lt,st;
   const show=i=>{
     const [,u,t,d,m]=shots[i];cur=i;
@@ -67,7 +67,7 @@ const tabs=$('tabs');
 if(tabs){
   tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
     tabs.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b))});
-    $('erd-link').href=b.dataset.src;$('erdimg').src=b.dataset.src;$('erdimg').alt=b.dataset.alt});
+    const im=$('erdimg');$('erd-link').href=b.dataset.src;im.width=b.dataset.w;im.height=b.dataset.h;im.src=b.dataset.src;im.alt=b.dataset.alt});
 }
 
 /* Scroll reveal: content fades up a few pixels as it enters, staggered within
