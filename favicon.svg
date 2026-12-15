@@ -1,10 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="5.5 1.4 45.2 45.2" role="img" aria-label="Logan Staub">
-  <!-- LS monogram with a "sort descending" mark: three lines, longest on top,
-       spanning the full height of the letters -->
-  <style>@media (prefers-color-scheme: light){.w{stroke:#1e2838}.b{stroke:#35577f}}</style>
-  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.6">
-    <path d="M8 12.5V35.5H15.5" class="w" stroke="#f2f4f8"/>
-    <path d="M30.6 16.2C29.8 13.9 28 12.5 25.8 12.5C23 12.5 21.1 14.4 21.1 17.2C21.1 20.4 23.7 21.8 26.1 23C28.7 24.2 31.1 25.7 31.1 29.4C31.1 33 28.8 35.5 25.7 35.5C23.4 35.5 21.4 34.2 20.7 31.8" class="b" stroke="#a8caff" transform="translate(1.5 0)"/>
-    <path d="M39.2 12.5H48.2M39.2 24H45.2M39.2 35.5H42.2" class="w" stroke="#f2f4f8"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0.3 -10.5 69.2 69.2" role="img" aria-label="Logan Staub">
+  <!-- LS in bold Courier New, then a "sort descending" mark: three lines,
+       longest on top, spanning the letters' height at their stroke weight.
+       The letters use the visitor's installed Courier New (Mac, Windows, iOS);
+       elsewhere they fall back to Courier or the system monospace. -->
+  <style>@media (prefers-color-scheme: light){.w{fill:#1e2838}.b{fill:#35577f}.ws{stroke:#1e2838}}</style>
+  <text x="0" y="36" font-family="'Courier New',Courier,monospace" font-weight="700" font-size="40"><tspan class="w" fill="#f2f4f8">L</tspan><tspan class="b" fill="#a8caff">S</tspan></text>
+  <path d="M51.5 13.7H66.5M51.5 24.1H61.5M51.5 34.5H56.5" fill="none" class="ws" stroke="#f2f4f8" stroke-width="4" stroke-linecap="round"/>
 </svg>
