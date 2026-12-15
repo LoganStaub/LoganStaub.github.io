@@ -144,7 +144,7 @@ button{font:inherit;color:inherit}
 .btn:hover .arr{transform:translateX(3px)}
 
 /* pastel tiles: a default plus three tints that cycle through grids */
-.tile{--t-bg:var(--tint-blue);--t-bd:var(--tint-blue-b);background:var(--t-bg);border:var(--hair) solid var(--t-bd);border-radius:var(--r);padding:var(--sp-6);display:flex;flex-direction:column;gap:var(--sp-3);box-shadow:var(--shadow);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform var(--dur) var(--ease-out),border-color var(--dur) var(--ease-out)}
+.tile{--t-bg:var(--tint-blue);--t-bd:var(--tint-blue-b);background:var(--t-bg);border:var(--hair) solid var(--t-bd);border-radius:var(--r);padding:var(--sp-6);display:flex;flex-direction:column;gap:var(--sp-3);box-shadow:var(--shadow);transition:border-color var(--dur) var(--ease-out)}
 .tile:nth-child(3n+2){--t-bg:var(--tint-peach);--t-bd:var(--tint-peach-b)}
 .tile:nth-child(3n+3){--t-bg:var(--tint-pink);--t-bd:var(--tint-pink-b)}
 a.tile:hover,.tile:has(a:hover){border-color:var(--accent)}
@@ -202,7 +202,8 @@ html:not(.js) .theme{display:none}
 .hero h1{font-size:clamp(2.4rem,9.5cqi,4.4rem);letter-spacing:-.015em;line-height:1}
 @media(min-width:601px){.hero h1,.hero .open{white-space:nowrap}}
 .open{display:inline-flex;align-items:center;gap:var(--sp-2);margin:0;font-size:var(--fs-sm);color:var(--text-2);padding:6px 12px;border-radius:var(--r-sm);border:var(--hair) solid var(--border-2);background:var(--surface)}
-.open::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 20%,transparent)}
+.open::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 45%,transparent);animation:pulse 2.6s var(--ease-out) infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 45%,transparent)}70%,100%{box-shadow:0 0 0 7px color-mix(in srgb,var(--ok) 0%,transparent)}}
 .value{font-size:clamp(1.25rem,1.05rem + .8vw,1.5625rem);line-height:1.4;font-weight:500;color:var(--text);max-width:34ch;margin-bottom:var(--sp-3)}
 .sub{font:400 var(--fs-sm)/1.5 var(--font-mono);color:var(--text-3);margin-bottom:var(--sp-6)}
 .cta{display:flex;flex-wrap:wrap;gap:var(--sp-3)}
@@ -356,12 +357,19 @@ html:not(.js) .theme{display:none}
 .links span{color:var(--text-2)}
 .copy{font:500 var(--fs-sm) var(--font-sans);color:var(--accent);background:var(--surface-solid);border:var(--hair) solid var(--accent);border-radius:var(--r-sm);min-height:44px;padding:0 16px;cursor:pointer;transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
 .copy:hover{background:var(--accent);color:var(--on-accent)}
+.copy:active{transform:translateY(1px)}
+.copy.done{background:var(--ok);border-color:var(--ok);color:var(--on-accent);animation:pop var(--dur) var(--ease-out)}
+@keyframes pop{50%{transform:scale(1.06)}}
 .small{font-size:var(--fs-sm);color:var(--text-3);margin-top:12px}
 @media(max-width:820px){.contact{grid-template-columns:1fr}}
 @media(max-width:520px){.links li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px var(--sp-3)}.links strong{grid-column:1/-1;width:auto}.links span,.links li>a{margin:0}}
 
+/* scroll reveal (added by JS only when motion is allowed) */
+.rv{opacity:0;transform:translateY(14px);transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out),border-color var(--dur) var(--ease-out);transition-delay:calc(var(--i,0) * 70ms)}
+.rv.in{opacity:1;transform:none}
+
 @media(prefers-reduced-motion:reduce){
   html,.car{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
-  .card,.tile{transform:none!important}
+  .rv{opacity:1!important;transform:none!important}
 }
