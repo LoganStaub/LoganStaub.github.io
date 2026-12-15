@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="3.9 -26.6 85.2 85.2" role="img" aria-label="Logan Staub">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="3.9 -23.6 79.2 79.2" role="img" aria-label="Logan Staub">
   <!-- LS drawn as one continuous stroke: down the L, along its foot, which
-       carries straight on as the bottom of the S, then up through the S.
-       Geometric monoline letters, no font needed, so it looks the same
-       everywhere. To the right, a "sort descending" mark: three blue lines,
-       longest on top, aligned with the top, middle and baseline of the letters. -->
-  <style>@media (prefers-color-scheme: light){.w{stroke:#1e2838}.b{stroke:#35577f}}</style>
-  <g fill="none" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M6 4V28H31A6 6 0 0 0 31 16H27A6 6 0 0 1 27 4H37" class="w" stroke="#f2f4f8"/>
-    <path d="M47 4H87M47 16H75M47 28H63" class="b" stroke="#a8caff"/>
+       carries on as the bottom of the S, up through the S, and out of its top
+       into the first line of a "sort descending" mark (three lines, longest on
+       top, aligned with the top, middle and baseline of the letters).
+       Geometric monoline drawing, no font, so it looks the same everywhere. -->
+  <style>@media (prefers-color-scheme: light){.w{stroke:#1e2838}}</style>
+  <g fill="none" class="w" stroke="#f2f4f8" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 4V28H31A6 6 0 0 0 31 16H27A6 6 0 0 1 27 4H81"/>
+    <path d="M47 16H71M47 28H61"/>
   </g>
 </svg>
