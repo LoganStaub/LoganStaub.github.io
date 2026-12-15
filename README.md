@@ -12,13 +12,13 @@ Plain HTML, CSS and JavaScript. No build step and no dependencies.
 | `contact.html` | Redirects to `index.html#contact` (keeps old links working) |
 | `404.html` | Shown by GitHub Pages for missing pages |
 | `css/site.css` | All styles. Design tokens (colors, type scale, spacing, radii, motion) are at the top in `:root` |
-| `js/site.js` | Menu drawer (arrow button), scroll-driven 3D wave background, active nav, scroll reveal, carousel, ERD tabs, copy buttons |
+| `js/site.js` | Header drawer, scroll-driven 3D wave background, active nav, scroll reveal, carousel, ERD tabs, copy buttons |
 | `fonts/` | Self-hosted Inter, JetBrains Mono, Space Mono and Unbounded (OFL) |
 | `_parked/` | Pieces taken off the site to rework later (not published: GitHub Pages skips folders starting with `_`) |
 | `TODO.md` | Content still needed. Search the HTML for `TODO(content)` |
 
 ## Changing the look
-- **Colors:** one mid-tone slate theme in `:root`, including the four menu drawer layers (`--drawer-*`). Keep text and accent at 4.5:1 contrast or better against the backgrounds.
+- **Colors:** one mid-tone slate theme in `:root`, including the three header drawer layers (`--drawer-*`). Keep text and accent at 4.5:1 contrast or better against the backgrounds.
 - **Waves:** a 3D grid of dots and lines drawn on a canvas by `js/site.js`. Tune `ROWS`, `DX` (dot spacing), `CAM` (camera height), the `height()` sine mix and `RGB` (dot color). The waves move only while the page scrolls, and not at all with reduced motion turned on.
 - **Type sizes:** `--fs-*`. **Spacing:** `--sp-*`. **Corners:** `--r`, `--r-sm`. **Motion:** `--dur-*` and `--ease-*`.
 

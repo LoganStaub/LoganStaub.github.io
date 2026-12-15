@@ -4,11 +4,12 @@ const $=id=>document.getElementById(id);
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root=document.documentElement;
 
-/* Menu drawer: the arrow button drops four colored layers (CSS); the page
-   behind is blurred and made inert so focus stays in the drawer while open */
+/* Header drawer: three layers drop in (CSS); the page behind is blurred and
+   made inert so focus stays in the header and drawer while it is open */
 const menuBtn=$('menu-btn'),drawer=$('drawer');
 if(menuBtn&&drawer){
   const behind=[...document.querySelectorAll('main,footer')];
+  const label=menuBtn.querySelector('.menu-label');
   let ft;
   const setOpen=(open,returnFocus)=>{
     root.classList.toggle('menu-open',open);
@@ -16,7 +17,7 @@ if(menuBtn&&drawer){
     drawer.inert=!open;
     behind.forEach(el=>el.inert=open);
     menuBtn.setAttribute('aria-expanded',String(open));
-    menuBtn.setAttribute('aria-label',open?'Close menu':'Open menu');
+    label.textContent=open?'Close':'Menu';
     clearTimeout(ft);
     if(open)ft=setTimeout(()=>drawer.querySelector('a').focus({preventScroll:true}),calm?0:450);
     else if(returnFocus)menuBtn.focus();
