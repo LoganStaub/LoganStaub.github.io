@@ -11,12 +11,11 @@ if(ph){const miss=()=>{ph.remove()};ph.addEventListener('error',miss);if(ph.comp
 /* Hero card follows the cursor anywhere on the page */
 const card=$('card'),sky=$('sky');
 if(card&&!calm&&fine){
-  let tx=0,ty=0,cx=0,cy=0,gx=50,gy=30,run=false;
+  let tx=0,ty=0,cx=0,cy=0,run=false;
   const step=()=>{
     cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;
     card.style.setProperty('--ry',(cx*8).toFixed(2)+'deg');
     card.style.setProperty('--rx',(-cy*6).toFixed(2)+'deg');
-    card.style.setProperty('--gx',gx+'%');card.style.setProperty('--gy',gy+'%');
     if(sky){sky.style.setProperty('--px',(-cx*24).toFixed(1)+'px');sky.style.setProperty('--py',(-cy*18).toFixed(1)+'px')}
     if(Math.abs(tx-cx)+Math.abs(ty-cy)>.002)requestAnimationFrame(step);else run=false;
   };
@@ -25,7 +24,6 @@ if(card&&!calm&&fine){
     const r=card.getBoundingClientRect();
     tx=((e.clientX-(r.left+r.width/2))/innerWidth)*2;ty=((e.clientY-(r.top+r.height/2))/innerHeight)*2;
     tx=Math.max(-1,Math.min(1,tx));ty=Math.max(-1,Math.min(1,ty));
-    gx=Math.round((e.clientX-r.left)/r.width*100);gy=Math.round((e.clientY-r.top)/r.height*100);
     kick();
   },{passive:true});
   document.addEventListener('pointerleave',()=>{tx=0;ty=0;kick()});
