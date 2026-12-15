@@ -6,7 +6,7 @@
 <title>SRCA case study · Logan Staub</title>
 <meta name="description" content="Case study: the SRCA website, CRM and offline field app. Logan Staub owned the PostgreSQL schema, the Express backend and two-step sign-in security.">
 <link rel="canonical" href="https://loganstaub.github.io/projects.html">
-<meta name="theme-color" content="#2a3140">
+<meta name="theme-color" content="#1b1c3a">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -30,6 +30,13 @@
 <header class="site-head">
   <div class="site-head-in">
     <a class="brand" href="index.html"><span class="mark" aria-hidden="true">LS</span><span class="brand-name">Logan Staub</span></a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="drawer"><span class="menu-label">Menu</span><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  </div>
+</header>
+<div class="drawer" id="drawer">
+  <div class="layer l1" aria-hidden="true"></div>
+  <div class="layer l2" aria-hidden="true"></div>
+  <div class="layer l3">
     <nav class="site-nav" aria-label="Main">
       <ul>
         <li><a href="index.html#work" aria-current="page">Work</a></li>
@@ -39,7 +46,8 @@
       </ul>
     </nav>
   </div>
-</header>
+</div>
+<div class="scrim" id="scrim"></div>
 <main id="main">
   <section class="band case-top" aria-labelledby="case-h"><div class="wrap">
     <div class="head">

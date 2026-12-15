@@ -1,0 +1,16 @@
+<!-- Parked: the three "at a glance" cards that sat beside the hero card on the
+     home page. Folders starting with _ are not published by GitHub Pages.
+     To bring them back, paste the <ul> into index.html after the hero card
+     (inside .hero-grid) and restore the styles below in css/site.css. -->
+<ul class="glance" aria-label="At a glance">
+  <li class="tile"><span class="tag">Focus</span><p>Data analytics and healthcare IS</p></li>
+  <li class="tile"><span class="tag">Currently</span><p>Analytics department, Brigham Young University</p></li>
+  <li class="tile"><span class="tag">Strongest at</span><p>PostgreSQL, Node.js and Express, sign-in security</p></li>
+</ul>
+
+<style>
+.glance{list-style:none;margin:0;padding:0;display:grid;gap:var(--sp-4)}
+.glance .tile{padding:var(--sp-5);gap:var(--sp-2)}
+.glance p{margin:0;font:400 var(--fs-1)/1.3 var(--font-display);color:var(--text)}
+@media(min-width:960px){.hero-grid{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:stretch}.glance{grid-template-rows:repeat(3,1fr)}.glance .tile{justify-content:center}}
+</style>

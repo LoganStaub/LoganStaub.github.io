@@ -2,6 +2,75 @@
 {
 const $=id=>document.getElementById(id);
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root=document.documentElement;
+
+/* Header drawer: three layers drop in (CSS); the page behind is blurred and
+   made inert so focus stays in the header and drawer while it is open */
+const menuBtn=$('menu-btn'),drawer=$('drawer');
+if(menuBtn&&drawer){
+  const behind=[...document.querySelectorAll('main,footer')];
+  const label=menuBtn.querySelector('.menu-label');
+  let ft;
+  const setOpen=(open,returnFocus)=>{
+    root.classList.toggle('menu-open',open);
+    drawer.classList.toggle('open',open);
+    drawer.inert=!open;
+    behind.forEach(el=>el.inert=open);
+    menuBtn.setAttribute('aria-expanded',String(open));
+    label.textContent=open?'Close':'Menu';
+    clearTimeout(ft);
+    if(open)ft=setTimeout(()=>drawer.querySelector('a').focus({preventScroll:true}),calm?0:450);
+    else if(returnFocus)menuBtn.focus();
+  };
+  drawer.inert=true;
+  menuBtn.addEventListener('click',()=>setOpen(!drawer.classList.contains('open'),false));
+  $('scrim').addEventListener('click',()=>setOpen(false,false));
+  drawer.addEventListener('click',e=>{if(e.target.closest('a'))setOpen(false,false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.classList.contains('open'))setOpen(false,true)});
+}
+
+/* Waves: four layers of ocean in front of the sky. Each path repeats every
+   half of its width, so shifting it by up to one period loops seamlessly.
+   After the load swell (CSS), the offset is a function of scroll position:
+   the water moves while the page scrolls and is still when it stops. */
+{
+  const P=1440,H=200;
+  const layers=[ // height, crest color, deep color, amplitude, cycles, speed
+    ['50vh','#5a2f58','#2a2b52',9,2,.12],
+    ['39vh','#4c2c57','#23264a',11,3,.22],
+    ['28vh','#3b2a55','#1b2142',13,2,.36],
+    ['17vh','#2c2650','#151a36',15,3,.55]];
+  const crest=(A,n,ph)=>{
+    let d='';
+    for(let x=0;x<=2*P;x+=16){
+      const t=2*Math.PI*x/P;
+      d+=`${x?' L':'M'}${x} ${(28+A*Math.sin(n*t+ph)+A*.4*Math.sin((n*2+1)*t+ph*1.7)).toFixed(1)}`;
+    }
+    return d;
+  };
+  const sea=document.createElement('div');
+  sea.className='sea';sea.setAttribute('aria-hidden','true');
+  sea.innerHTML=layers.map(([h,top,deep,A,n],i)=>
+    `<div class="wave" style="--h:${h};--d:${i*.12}s"><svg viewBox="0 0 ${2*P} ${H}" preserveAspectRatio="none"><defs><linearGradient id="wg${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset=".55" stop-color="${deep}"/></linearGradient></defs><path fill="url(#wg${i})" d="${crest(A,n,i*1.3)} L${2*P} ${H} L0 ${H}Z"/><path fill="none" stroke="#ff9a7a" stroke-opacity="${.16+i*.05}" stroke-width="1.5" vector-effect="non-scaling-stroke" d="${crest(A,n,i*1.3)}"/></svg></div>`).join('');
+  document.body.prepend(sea);
+  if(!calm){
+    const svgs=[...sea.querySelectorAll('svg')];
+    let queued=false;
+    const move=()=>{
+      queued=false;
+      const y=scrollY,w=innerWidth;
+      svgs.forEach((svg,i)=>{
+        const sp=layers[i][5];
+        const x=-((y*sp)%w);
+        const bob=Math.sin(y/(240+i*70))*(3+i*2.5);
+        svg.style.transform=`translate3d(${x.toFixed(1)}px,${bob.toFixed(1)}px,0)`;
+      });
+    };
+    addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(move)}},{passive:true});
+    addEventListener('resize',move);
+    move();
+  }
+}
 
 /* Home: highlight the nav link for the section in view */
 const navLinks=[...document.querySelectorAll('.site-nav a[href^="#"]')];
