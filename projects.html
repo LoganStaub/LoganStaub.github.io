@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects · Logan Staub</title>
+<meta name="description" content="Projects by Logan Staub, including the SRCA website, CRM and offline field app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="back"><a href="index.html">&#8592; Home</a></div>
+
+<main>
+  <section class="band"><div class="wrap">
+    <div class="head">
+      <div>
+        <span class="tag">Featured project · INTEX capstone · Team of four</span>
+        <h1 style="font-size:clamp(34px,4.6vw,54px)">SRCA website, CRM and offline field app</h1>
+        <p class="lede" style="margin-top:14px">One system for a non-profit in the Solomon Islands: a public site that shows donors where the money goes, a lite CRM for staff, and a phone app that records field visits in villages with no signal.</p>
+      </div>
+      <div>
+        <div class="chips"><span>Node.js</span><span>Express 5</span><span>PostgreSQL</span><span>Knex</span><span>EJS</span><span>bcrypt</span><span>TOTP MFA</span><span>AWS</span><span>Claude API</span></div>
+        <p class="note">Hosting has ended. Screens below were captured from a local run with demo data.</p>
+      </div>
+    </div>
+
+    <div class="nums">
+      <div><b data-n="44">44</b><span>database tables</span></div>
+      <div><b data-n="149">149</b><span>server routes</span></div>
+      <div><b data-n="16">16</b><span>schema migrations</span></div>
+      <div><b data-n="76">76</b><span>page templates</span></div>
+    </div>
+    <p class="note">The whole system, counted from the codebase.</p>
+
+    <div class="built">
+      <article class="tile">
+        <span class="tag">My work</span>
+        <h3>Backend and database</h3>
+        <ul class="ticks">
+          <li>PostgreSQL schema and its entity relationship diagrams, built up through Knex migrations</li>
+          <li>Express 5 routes, controllers and services behind the public site and the staff workspace</li>
+          <li>Data rules that keep public figures tied to reports staff have approved</li>
+          <li>Least-privilege database account: the app can read and write rows but not change tables</li>
+        </ul>
+      </article>
+      <article class="tile">
+        <span class="tag">My work</span>
+        <h3>Security and sign-in</h3>
+        <ul class="ticks">
+          <li>Passwords hashed with bcrypt; TOTP two-step sign-in with 10 one-time recovery codes</li>
+          <li>Authenticator secrets encrypted at rest with AES-256-GCM</li>
+          <li>Postgres-backed sessions with httpOnly, secure, sameSite cookies; ID rotated at sign-in</li>
+          <li>Rate limits, a honeypot, cross-site POST rejection and a strict Content-Security-Policy</li>
+          <li>Viewer, editor and admin roles, and photos of people shown only with consent on file</li>
+        </ul>
+      </article>
+    </div>
+    <p class="team">The offline field app, CRM interface, page design and AWS deployment were built together with my three teammates.</p>
+
+    <div class="show">
+      <div class="showhead">
+        <h3>A tour of the app</h3>
+        <div class="ctl"><button id="prev" aria-label="Previous screen">&#8592;</button><span id="count">1 / 8</span><button id="next" aria-label="Next screen">&#8594;</button></div>
+      </div>
+      <div class="frame">
+        <div class="bar"><i></i><i></i><i></i><div class="url" id="url">srca · /</div></div>
+        <div class="car" id="car" tabindex="0" aria-label="Screenshots of the SRCA app"></div>
+      </div>
+      <div class="cap" id="cap"></div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+
+    <div class="duo">
+      <div>
+        <h3>Database design</h3>
+        <p class="lede" style="font-size:16px;margin-top:8px">Entity relationship diagrams for two parts of the schema. Open one to see it full size.</p>
+        <div class="tabs" id="tabs">
+          <button class="on" id="tab-crm" data-src="img/erd-crm.jpg" data-alt="ERD of the users, contacts, inquiries, donations and notes tables">Contacts and CRM</button>
+          <button id="tab-grants" data-src="img/erd-grants.jpg" data-alt="ERD of the university problems, applications, milestones and scoring tables">University grants</button>
+        </div>
+        <a class="erd" id="erd" href="img/erd-crm.jpg"><img id="erdimg" src="img/erd-crm.jpg" alt="ERD of the users, contacts, inquiries, donations and notes tables"></a>
+      </div>
+      <div>
+        <h3>How it was deployed</h3>
+        <p class="lede" style="font-size:16px;margin-top:8px">While it was live, the app ran on AWS in Sydney.</p>
+        <table class="aws"><tbody>
+          <tr><td>App servers</td><td>Elastic Beanstalk, one to two servers across Availability Zones behind an HTTPS load balancer</td></tr>
+          <tr><td>Database</td><td>RDS for PostgreSQL 17 in a private subnet, TLS required</td></tr>
+          <tr><td>Files</td><td>S3 for photos and documents</td></tr>
+          <tr><td>Secrets</td><td>Secrets Manager, loaded at boot</td></tr>
+          <tr><td>Protection</td><td>AWS WAF with IP reputation, rate limit and common attack rules</td></tr>
+          <tr><td>Deploys</td><td>GitHub Actions with OIDC and no stored keys</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="band alt"><div class="wrap">
+    <h2>More projects</h2>
+    <p class="lede">Smaller builds where I practice the fundamentals: clean schemas, server-rendered pages and sessions.</p>
+    <div class="grid2">
+      <article class="tile">
+        <span class="tag">Web development</span>
+        <h3>Country Catalog</h3>
+        <p>A full-stack CRUD app for a catalog of countries, their capitals, populations and best-known sites, with a sign-in page, add and edit forms and a map view. The PostgreSQL schema enforces its own rules, such as identity keys and non-negative populations.</p>
+        <div class="chips"><span>Express 5</span><span>EJS</span><span>Knex</span><span>PostgreSQL</span><span>Sessions</span></div>
+      </article>
+      <article class="tile">
+        <span class="tag">Product management</span>
+        <h3>Class app project</h3>
+        <p>Built the backend of a team app while a teammate built the frontend, working from a product requirements document, user personas and MoSCoW priorities, run in Scrum sprints.</p>
+        <div class="chips"><span>Backend</span><span>PRD</span><span>Personas</span><span>Scrum</span></div>
+      </article>
+    </div>
+  </div></section>
+
+  <section class="band next"><div class="wrap">
+    <a class="tile" href="resume.html"><h3>Resume</h3><span aria-hidden="true">&#8594;</span></a>
+    <a class="tile" href="contact.html"><h3>Contact</h3><span aria-hidden="true">&#8594;</span></a>
+  </div></section>
+</main>
+<script>
+window.SHOTS=[
+  ['srca-home','/','Public home page','Mission, programs and the story SRCA tells donors and partners.'],
+  ['srca-home-impact','/#impact','Impact figures','Counted only from field reports staff have approved, each with its as-of date.'],
+  ['srca-crm','/admin/crm','Inquiries board','A kanban CRM. Drag a card to change its status; inquiries with no reply after five business days are flagged.'],
+  ['srca-review','/staff/review','Review queue','Synced field reports wait here. Admins approve or reject them, and resolve phone-versus-office conflicts side by side.'],
+  ['srca-results','/staff/results','Results','Headline numbers recalculated after every review, each linked to the reports behind it.'],
+  ['srca-team','/admin/team','Team access','Role-based access for viewers, editors and admins, with each person’s two-step status.',1],
+  ['srca-mfa-setup','/login/mfa/setup','Two-step sign-in','First sign-in enrolls an authenticator app by QR code; the secret is encrypted before it is stored.',1],
+  ['srca-field-entry','/field/new','Offline field app','Staff record visits, people served, GPS and photos on a phone. Entries sync when signal returns.',0,1]
+];
+</script>
+<script src="js/site.js"></script>
+</body>
+</html>

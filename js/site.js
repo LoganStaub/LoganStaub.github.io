@@ -1,0 +1,92 @@
+// Shared behaviour for loganstaub.github.io. Each part runs only when its elements exist.
+{
+const $=id=>document.getElementById(id);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+/* Profile photo: fall back to initials until img/profile.jpg exists */
+const ph=document.querySelector('.photo img');
+if(ph){const miss=()=>{ph.remove()};ph.addEventListener('error',miss);if(ph.complete&&!ph.naturalWidth)miss();}
+
+/* Hero card follows the cursor anywhere on the page */
+const card=$('card'),sky=$('sky');
+if(card&&!calm&&fine){
+  let tx=0,ty=0,cx=0,cy=0,gx=50,gy=30,run=false;
+  const step=()=>{
+    cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;
+    card.style.setProperty('--ry',(cx*8).toFixed(2)+'deg');
+    card.style.setProperty('--rx',(-cy*6).toFixed(2)+'deg');
+    card.style.setProperty('--gx',gx+'%');card.style.setProperty('--gy',gy+'%');
+    if(sky){sky.style.setProperty('--px',(-cx*24).toFixed(1)+'px');sky.style.setProperty('--py',(-cy*18).toFixed(1)+'px')}
+    if(Math.abs(tx-cx)+Math.abs(ty-cy)>.002)requestAnimationFrame(step);else run=false;
+  };
+  const kick=()=>{if(!run){run=true;requestAnimationFrame(step)}};
+  addEventListener('pointermove',e=>{
+    const r=card.getBoundingClientRect();
+    tx=((e.clientX-(r.left+r.width/2))/innerWidth)*2;ty=((e.clientY-(r.top+r.height/2))/innerHeight)*2;
+    tx=Math.max(-1,Math.min(1,tx));ty=Math.max(-1,Math.min(1,ty));
+    gx=Math.round((e.clientX-r.left)/r.width*100);gy=Math.round((e.clientY-r.top)/r.height*100);
+    kick();
+  },{passive:true});
+  document.addEventListener('pointerleave',()=>{tx=0;ty=0;kick()});
+}
+
+/* Small hover tilt on tiles */
+if(!calm&&fine){
+  document.querySelectorAll('.tile').forEach(t=>{
+    t.addEventListener('pointermove',e=>{const r=t.getBoundingClientRect();
+      t.style.setProperty('--ry',(((e.clientX-r.left)/r.width-.5)*6).toFixed(2)+'deg');
+      t.style.setProperty('--rx',(-((e.clientY-r.top)/r.height-.5)*6).toFixed(2)+'deg')});
+    t.addEventListener('pointerleave',()=>{t.style.setProperty('--rx','0deg');t.style.setProperty('--ry','0deg')});
+  });
+}
+
+/* Screenshot carousel (projects page) */
+const car=$('car');
+if(car&&window.SHOTS){
+  const shots=window.SHOTS;
+  car.innerHTML=shots.map(([f,,t,,,ph],i)=>ph
+    ?`<figure class="slide phone"><div><img src="img/${f}.jpg" alt="${t} screen" loading="lazy"></div></figure>`
+    :`<figure class="slide"><img src="img/${f}.jpg" alt="${t} screen" ${i?'loading="lazy"':''}></figure>`).join('');
+  $('thumbs').innerHTML=shots.map(([f,,t],i)=>`<button id="th-${i}" aria-label="Show ${t}"><img src="img/${f}.jpg" alt="" loading="lazy"></button>`).join('');
+  let cur=0,lock=0,lt,st;
+  const show=i=>{
+    const [,u,t,d,m]=shots[i];cur=i;
+    $('count').textContent=(i+1)+' / '+shots.length;
+    $('url').textContent='srca · '+u;
+    $('cap').innerHTML=`<div><h3>${t}</h3>${m?'<span class="mine">My work: security and sign-in</span>':''}</div><p>${d}</p>`;
+    document.querySelectorAll('.thumbs button').forEach((b,j)=>b.classList.toggle('on',j===i));
+  };
+  const go=i=>{i=(i+shots.length)%shots.length;lock=1;clearTimeout(lt);lt=setTimeout(()=>lock=0,700);car.scrollTo({left:i*car.clientWidth});show(i)};
+  $('prev').addEventListener('click',()=>go(cur-1));
+  $('next').addEventListener('click',()=>go(cur+1));
+  $('thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.id.slice(3))});
+  car.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}});
+  car.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{if(lock)return;const i=Math.round(car.scrollLeft/car.clientWidth);if(i!==cur)show(i)},80)},{passive:true});
+  show(0);
+}
+
+/* ERD tabs */
+const tabs=$('tabs');
+if(tabs){
+  tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+    $('erd').href=b.dataset.src;$('erdimg').src=b.dataset.src;$('erdimg').alt=b.dataset.alt});
+}
+
+/* Count-up figures (final values are already in the HTML) */
+if(!calm&&'IntersectionObserver' in window){
+  const cio=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;cio.unobserve(en.target);
+    const el=en.target,n=+el.dataset.n,t0=performance.now();
+    const tick=t=>{const k=Math.min(1,(t-t0)/1100);el.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(tick)};
+    requestAnimationFrame(tick)}),{threshold:.6});
+  document.querySelectorAll('[data-n]').forEach(b=>cio.observe(b));
+}
+
+/* Copy buttons (contact page) */
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('.copy');if(!b)return;
+  try{await navigator.clipboard.writeText(b.dataset.v);b.textContent='Copied'}catch{b.textContent='Select to copy'}
+  setTimeout(()=>b.textContent='Copy',1800);
+});
+}
