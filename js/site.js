@@ -16,7 +16,7 @@ const root=document.documentElement;
   const ctx=cv.getContext('2d');
   const ROWS=40,Z0=1.8,Z1=40,DX=.6,CAM=1.9;
   // colors follow the logo: coral-rose on the left to light blue on the right, kept faint
-  const ROSE='221,107,125',BLUE='168,202,255';
+  const ROSE='236,96,120',BLUE='140,185,255';
   let W=0,H=0,dpr=1,amp=calm?1:0,phase=0,swellStart=0,cols=[];
   const height=(x,z,t)=>.55*Math.sin(.3*x+.5*z+t)+.32*Math.sin(.2*x-.6*z+1.4*t)+.14*Math.sin(.85*x+.3*z+.8*t);
   const zs=[...Array(ROWS)].map((_,r)=>Z0*Math.pow(Z1/Z0,r/(ROWS-1))); // rows thin out evenly into the distance
@@ -34,7 +34,7 @@ const root=document.documentElement;
     const P=zs.map(z=>cols.map(x=>{const y=amp*height(x,z,t);return [cx+x*f/z,hz+(CAM-y)*f/z]}));
     const on=([x,y])=>x>-20&&x<W+20&&y<H+20;
     for(let r=ROWS-1;r>=0;r--){ // far to near
-      const near=1-r/(ROWS-1),a=.03+.22*near*near,row=P[r],nxt=P[r+1];
+      const near=1-r/(ROWS-1),a=.05+.38*near*near,row=P[r],nxt=P[r+1];
       ctx.beginPath();
       for(let i=0;i<row.length;i++){
         const p=row[i];
@@ -42,7 +42,7 @@ const root=document.documentElement;
         if(nxt&&(on(p)||on(nxt[i]))){ctx.moveTo(...nxt[i]);ctx.lineTo(...p)}    // toward the horizon
       }
       const tint=k=>{const g=ctx.createLinearGradient(0,0,W,0);g.addColorStop(0,`rgba(${ROSE},${k.toFixed(3)})`);g.addColorStop(1,`rgba(${BLUE},${k.toFixed(3)})`);return g};
-      ctx.strokeStyle=tint(a*.5);ctx.lineWidth=1;ctx.stroke();
+      ctx.strokeStyle=tint(a*.6);ctx.lineWidth=1;ctx.stroke();
       ctx.fillStyle=tint(a);
       const rad=.5+1.4*near;
       ctx.beginPath();
