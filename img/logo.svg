@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="3.9 1.9 91.2 28.2" role="img" aria-label="Logan Staub">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="3.9 1.9 85.2 28.2" role="img" aria-label="Logan Staub">
   <!-- LS drawn as one continuous stroke: down the L, along its foot, which
        carries straight on as the bottom of the S, then up through the S.
        Geometric monoline letters, no font needed, so it looks the same
@@ -6,6 +6,6 @@
        longest on top, aligned with the top, middle and baseline of the letters. -->
   <g fill="none" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M6 4V28H31A6 6 0 0 0 31 16H27A6 6 0 0 1 27 4H37" stroke="#f2f4f8"/>
-    <path d="M47 4H93M47 16H79M47 28H65" stroke="#a8caff"/>
+    <path d="M47 4H87M47 16H75M47 28H63" stroke="#a8caff"/>
   </g>
 </svg>
