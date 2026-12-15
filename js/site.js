@@ -20,6 +20,20 @@ if(tb){
   sync();
 }
 
+/* Home: highlight the nav link for the section in view */
+const navLinks=[...document.querySelectorAll('.site-nav a[href^="#"]')];
+if(navLinks.length&&'IntersectionObserver' in window){
+  const byId=new Map(navLinks.map(a=>[a.hash.slice(1),a]));
+  const secs=[...byId.keys()].map(id=>$(id)).filter(Boolean);
+  const mark=id=>navLinks.forEach(a=>a===byId.get(id)?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+  const vis=new Set();
+  const sio=new IntersectionObserver(es=>{
+    es.forEach(en=>en.isIntersecting?vis.add(en.target.id):vis.delete(en.target.id));
+    const first=secs.find(s=>vis.has(s.id));mark(first?first.id:null);
+  },{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(s=>sio.observe(s));
+}
+
 /* Profile photo: fall back to initials until img/profile.jpg exists */
 const ph=document.querySelector('.photo img');
 if(ph){const miss=()=>{ph.remove()};ph.addEventListener('error',miss);if(ph.complete&&!ph.naturalWidth)miss();}
@@ -100,7 +114,9 @@ if(!calm&&'IntersectionObserver' in window){
 /* Copy buttons (contact page) */
 document.addEventListener('click',async e=>{
   const b=e.target.closest('.copy');if(!b)return;
-  try{await navigator.clipboard.writeText(b.dataset.v);b.textContent='Copied'}catch{b.textContent='Select to copy'}
-  setTimeout(()=>b.textContent='Copy',1800);
+  const st=$('copy-status');
+  try{await navigator.clipboard.writeText(b.dataset.v);b.textContent='Copied';if(st)st.textContent='Copied to clipboard'}
+  catch{b.textContent='Select to copy';if(st)st.textContent='Copy failed; select the text to copy it'}
+  setTimeout(()=>{b.textContent='Copy';if(st)st.textContent=''},1800);
 });
 }

@@ -29,33 +29,134 @@
     </button>
   </div>
 </header>
-<div class="sky" id="sky"></div>
-<main id="main" class="home">
-  <div class="stage">
-    <section class="card" id="card" aria-label="About Logan Staub">
-      <div class="id">
-        <div class="photo"><span>LS</span><img src="img/profile.jpg" alt="Logan Staub"></div>
-        <div>
-          <h1>Logan Staub</h1>
-          <span class="open">Open to internships and entry-level roles</span>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-name">
+    <div class="wrap hero-grid">
+      <div class="card hero-card">
+        <div class="id">
+          <!-- TODO(content): add img/profile.jpg (square, at least 400x400), then put this inside .photo:
+               <img src="img/profile.jpg" alt="Logan Staub" width="400" height="400"> -->
+          <div class="photo"><span aria-hidden="true">LS</span></div>
+          <div class="id-text">
+            <h1 id="hero-name">Logan Staub</h1>
+            <p class="open">Open to internships and entry-level roles</p>
+          </div>
+        </div>
+        <!-- TODO(content): value proposition. This draft only restates what the site already says; replace it with your own sentence (TODO.md). -->
+        <p class="value">I design databases, build the server side of web apps and lock them down, with a focus on data analytics and healthcare IS.</p>
+        <p class="sub">Information Systems student · BYU Marriott School of Business</p>
+        <div class="cta">
+          <a class="btn fill" href="#work">See my work <span class="arr" aria-hidden="true">&#8594;</span></a>
+          <a class="btn" href="#contact">Get in touch</a>
+          <a class="btn" href="resume.html">Resume</a>
         </div>
       </div>
-      <p class="role">Backend and security-minded web developer</p>
-      <p class="lede">Information Systems student at BYU Marriott School, focused on data analytics and healthcare IS. I design databases, build the server side of web apps and lock them down.</p>
-      <div class="chips"><span>Brigham Young University</span><span>Information Systems</span><span>Data analytics</span><span>Healthcare IS</span></div>
-      <div class="strip">
-        <div><b>Backend</b>Node.js · Express</div>
-        <div><b>Data</b>PostgreSQL · SQL</div>
-        <div><b>Security</b>MFA · encryption</div>
-      </div>
-    </section>
-  </div>
+      <ul class="glance" aria-label="At a glance">
+        <li class="tile"><span class="tag">Focus</span><p>Data analytics and healthcare IS</p></li>
+        <li class="tile"><span class="tag">Currently</span><p>Analytics department, Brigham Young University</p></li>
+        <li class="tile"><span class="tag">Strongest at</span><p>PostgreSQL, Node.js and Express, sign-in security</p></li>
+      </ul>
+    </div>
+  </section>
 
-  <nav class="go" aria-label="Pages">
-    <a class="tile" href="resume.html"><h2>Resume</h2><p>Experience, education and skills.</p><i aria-hidden="true">&#8594;</i></a>
-    <a class="tile" href="projects.html"><h2>Projects</h2><p>The SRCA capstone and other builds, with screenshots.</p><i aria-hidden="true">&#8594;</i></a>
-    <a class="tile" href="contact.html"><h2>Contact</h2><p>Email, LinkedIn and GitHub.</p><i aria-hidden="true">&#8594;</i></a>
-  </nav>
+  <section class="band" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">01 · Work</span>
+        <h2 id="work-h">What I've built</h2>
+        <p class="lede">A capstone system where I owned the backend, database and security, and two smaller builds.</p>
+      </div>
+      <div class="bento">
+        <article class="tile b-feature">
+          <img class="b-shot" src="img/srca-home.jpg" width="1440" height="900" alt="SRCA public home page" loading="lazy">
+          <div class="b-body">
+            <p class="labels"><span>Backend</span><span>Database</span><span>Security</span></p>
+            <h3><a href="projects.html">SRCA website, CRM and offline field app</a></h3>
+            <p>INTEX capstone, team of four. One system for a non-profit in the Solomon Islands: a public site for donors, a lite CRM for staff and an offline phone app for field visits. I owned the PostgreSQL schema, the Express server and sign-in security.</p>
+            <ul class="chips" aria-label="Tech used"><li>Node.js</li><li>Express 5</li><li>PostgreSQL</li><li>Knex</li><li>TOTP MFA</li><li>AWS</li></ul>
+            <a class="more" href="projects.html">Read the case study <span aria-hidden="true">&#8594;</span></a>
+          </div>
+        </article>
+        <article class="tile b-nums" aria-labelledby="nums-h">
+          <span class="tag" id="nums-h">SRCA by the numbers</span>
+          <dl class="mini">
+            <div><dt>database tables</dt><dd>44</dd></div>
+            <div><dt>server routes</dt><dd>149</dd></div>
+            <div><dt>schema migrations</dt><dd>16</dd></div>
+            <div><dt>page templates</dt><dd>76</dd></div>
+          </dl>
+          <p class="note">Counted from the codebase.</p>
+        </article>
+        <article class="tile b-erd">
+          <p class="labels"><span>Database</span></p>
+          <h3><a href="projects.html#erd">Database design</a></h3>
+          <img src="img/erd-crm.jpg" width="1800" height="1174" alt="Entity relationship diagram of the users, contacts, inquiries, donations and notes tables" loading="lazy">
+        </article>
+        <article class="tile b-sec">
+          <img class="b-shot" src="img/srca-mfa-setup.jpg" width="1440" height="900" alt="SRCA two-step sign-in setup screen with a QR code" loading="lazy">
+          <div class="b-body">
+            <p class="labels"><span>Security</span></p>
+            <h3>Two-step sign-in and encrypted secrets</h3>
+            <p>bcrypt passwords, TOTP with ten recovery codes, authenticator secrets encrypted with AES-256-GCM, and hardened Postgres-backed sessions.</p>
+          </div>
+        </article>
+        <article class="tile b-cc">
+          <p class="labels"><span>Web</span><span>Database</span></p>
+          <h3>Country Catalog</h3>
+          <p>A full-stack CRUD app for countries, capitals, populations and best-known sites, with sign-in, add and edit forms and a map view. The PostgreSQL schema enforces its own rules, such as identity keys and non-negative populations.</p>
+          <!-- TODO(content): add a GitHub link here if the repo is public (TODO.md) -->
+          <ul class="chips" aria-label="Tech used"><li>Express 5</li><li>EJS</li><li>Knex</li><li>PostgreSQL</li><li>Sessions</li></ul>
+        </article>
+        <article class="tile b-class">
+          <p class="labels"><span>Backend</span><span>Product</span></p>
+          <h3>Class app project</h3>
+          <p>Built the backend of a team app while a teammate built the frontend, working from a product requirements document, user personas and MoSCoW priorities, run in Scrum sprints.</p>
+          <ul class="chips" aria-label="Methods used"><li>Backend</li><li>PRD</li><li>Personas</li><li>Scrum</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="about" aria-labelledby="about-h">
+    <div class="wrap split">
+      <div class="sec-head">
+        <span class="kicker">02 · About</span>
+        <h2 id="about-h">About me</h2>
+      </div>
+      <div class="bio">
+        <!-- TODO(content): draft bio assembled only from facts already on this site. Rewrite it in your own voice and add one personal detail (TODO.md). -->
+        <p>I'm an Information Systems student at BYU's Marriott School of Business. Most of my work is the part of a web app people never see: the tables, the queries and the rules that keep data correct and private.</p>
+        <p>On my INTEX capstone team I owned the backend, the database and the security for a non-profit's website, CRM and offline field app. At work I'm in BYU's analytics department, analyzing university data and reporting findings that inform decisions.</p>
+        <p>I'm focusing on data analytics and healthcare IS, and I'm looking for an internship or entry-level role in that space.</p>
+        <dl class="facts">
+          <div><dt>Education</dt><dd>B.S. Information Systems, BYU Marriott School (in progress)</dd></div>
+          <div><dt>Experience</dt><dd>Analytics department, Brigham Young University</dd></div>
+          <div><dt>Toolbox</dt><dd>PostgreSQL, SQL, Node.js, Express, AWS. <a href="resume.html">Full skills on my resume</a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="contact" aria-labelledby="contact-h">
+    <div class="wrap split contact">
+      <div class="sec-head">
+        <span class="kicker">03 · Contact</span>
+        <h2 id="contact-h">Let's talk</h2>
+        <p class="lede">I'm looking for internships and entry-level roles in backend development, data analytics and healthcare IS. Email is the quickest way to reach me.</p>
+      </div>
+      <div>
+        <!-- TODO(content): replace the placeholder email and LinkedIn URL here, in the footer (then unhide them) and in TODO.md -->
+        <ul class="links">
+          <li><strong>Email</strong><span>you@example.com</span><button class="copy" type="button" data-v="you@example.com" aria-label="Copy email address">Copy</button></li>
+          <li><strong>LinkedIn</strong><span>linkedin.com/in/your-name</span><button class="copy" type="button" data-v="https://www.linkedin.com/in/your-name" aria-label="Copy LinkedIn URL">Copy</button></li>
+          <li><strong>GitHub</strong><a href="https://github.com/LoganStaub">github.com/LoganStaub</a><button class="copy" type="button" data-v="https://github.com/LoganStaub" aria-label="Copy GitHub URL">Copy</button></li>
+          <li><strong>Resume</strong><a href="resume.html">View resume</a></li>
+        </ul>
+        <p class="small">Email and LinkedIn are placeholders until real ones are added.</p>
+        <p class="sr-only" id="copy-status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
 </main>
 <footer class="site-foot">
   <div class="wrap foot">
