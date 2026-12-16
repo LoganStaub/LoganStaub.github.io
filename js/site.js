@@ -15,8 +15,10 @@ const root=document.documentElement;
   document.body.prepend(cv);
   const ctx=cv.getContext('2d');
   const ROWS=40,Z0=1.8,Z1=40,DX=.6,CAM=1.9;
-  // colors follow the logo: coral-rose on the left to light blue on the right, kept faint
-  const ROSE='236,96,120',BLUE='140,185,255';
+  // colors follow the logo and accents: royal blue on the left to light blue on the right, kept faint.
+  // Royal reads far stronger on the off-white page than light blue, so each end gets its own opacity
+  // to look equally strong across the screen.
+  const ROYAL='35,71,197',BLUE='140,185,255',K_ROYAL=.55,K_BLUE=1.2;
   let W=0,H=0,dpr=1,amp=calm?1:0,phase=0,swellStart=0,cols=[];
   const height=(x,z,t)=>.55*Math.sin(.3*x+.5*z+t)+.32*Math.sin(.2*x-.6*z+1.4*t)+.14*Math.sin(.85*x+.3*z+.8*t);
   const zs=[...Array(ROWS)].map((_,r)=>Z0*Math.pow(Z1/Z0,r/(ROWS-1))); // rows thin out evenly into the distance
@@ -34,15 +36,15 @@ const root=document.documentElement;
     const P=zs.map(z=>cols.map(x=>{const y=amp*height(x,z,t);return [cx+x*f/z,hz+(CAM-y)*f/z]}));
     const on=([x,y])=>x>-20&&x<W+20&&y<H+20;
     for(let r=ROWS-1;r>=0;r--){ // far to near
-      const near=1-r/(ROWS-1),a=.065+.47*near*near,row=P[r],nxt=P[r+1];
+      const near=1-r/(ROWS-1),a=.05+.33*near*near,row=P[r],nxt=P[r+1];
       ctx.beginPath();
       for(let i=0;i<row.length;i++){
         const p=row[i];
         if(i&&(on(p)||on(row[i-1]))){ctx.moveTo(...row[i-1]);ctx.lineTo(...p)} // along the wave
         if(nxt&&(on(p)||on(nxt[i]))){ctx.moveTo(...nxt[i]);ctx.lineTo(...p)}    // toward the horizon
       }
-      const tint=k=>{const g=ctx.createLinearGradient(0,0,W,0);g.addColorStop(0,`rgba(${ROSE},${k.toFixed(3)})`);g.addColorStop(1,`rgba(${BLUE},${k.toFixed(3)})`);return g};
-      ctx.strokeStyle=tint(a*.68);ctx.lineWidth=1;ctx.stroke();
+      const tint=k=>{const g=ctx.createLinearGradient(0,0,W,0);g.addColorStop(0,`rgba(${ROYAL},${(k*K_ROYAL).toFixed(3)})`);g.addColorStop(1,`rgba(${BLUE},${Math.min(1,k*K_BLUE).toFixed(3)})`);return g};
+      ctx.strokeStyle=tint(a*.68);ctx.lineWidth=1.5;ctx.stroke();
       ctx.fillStyle=tint(a);
       const rad=.5+1.4*near;
       ctx.beginPath();
@@ -55,8 +57,8 @@ const root=document.documentElement;
   if(calm){phase=scrollPhase();draw()}
   else{
     let queued=false;
-    // On the home page the swell outlasts the tagline's entrance (css: 150ms
-    // + 3 x 120ms delay + 2.2s line = 2.7s), then coasts to a long, gentle stop.
+    // On the home page the swell outlasts the hero's entrance (css: the buttons start
+    // at 900ms and take 3.3s = 4.2s), then coasts to a long, gentle stop.
     const intro=!!document.querySelector('.tagline .line'),DUR=intro?4600:1800,ROLL=intro?4.4:1.6,BRAKE=intro?2.4:1;
     const frame=now=>{
       if(!swellStart)swellStart=now;

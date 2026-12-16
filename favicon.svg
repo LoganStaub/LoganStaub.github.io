@@ -3,11 +3,16 @@
        carries on as the bottom of the S, up through the S, and out of its top
        into the first line of a "sort descending" mark (three lines, longest on
        top, aligned with the top, middle and baseline of the letters).
-       The LS and the top line are white; the two shorter lines are the
-       site's light blue (#a8caff). On light browser chrome they switch to
-       dark slate and a deeper blue so the icon stays visible. Geometric monoline drawing, no font, so it looks the same
+       The LS and the top line are navy ink; the two shorter lines carry the
+       royal-to-light-blue gradient of "clearly." in the home page tagline. On dark browser chrome they switch to
+       white and light blue (#a8caff) so the icon stays visible. Geometric monoline drawing, no font, so it looks the same
        everywhere. -->
-  <style>.ls{stroke:#fff}.ln{stroke:#a8caff}@media (prefers-color-scheme: light){.ls{stroke:#2a3140}.ln{stroke:#35577f}}</style>
+  <style>.ls{stroke:#141c2e}.ln{stroke:url(#clearly)}@media (prefers-color-scheme: dark){.ls{stroke:#fff}.ln{stroke:#a8caff}}</style>
+  <!-- the same gradient as "clearly." on the home page (135deg: royal blue top left to light blue bottom right),
+       laid across the two short lines' combined box -->
+  <defs><linearGradient id="clearly" gradientUnits="userSpaceOnUse" x1="47" y1="10" x2="71" y2="34">
+    <stop offset="0" stop-color="#2347c5"/><stop offset=".55" stop-color="#3f74e6"/><stop offset="1" stop-color="#7aa8f7"/>
+  </linearGradient></defs>
   <g fill="none" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round">
     <path class="ls" d="M6 4V28H31A6 6 0 0 0 31 16H27A6 6 0 0 1 27 4H81"/>
     <path class="ln" d="M47 16H71M47 28H61"/>
