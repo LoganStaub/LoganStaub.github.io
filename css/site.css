@@ -134,7 +134,7 @@ ul.ticks li::before{content:"";position:absolute;left:2px;top:20px;width:10px;he
    both leave 36px of space between neighbouring words and the button's edge */
 .site-head-in{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:22px;max-width:calc(var(--maxw) + 2 * var(--gutter));margin:0 auto;padding:var(--sp-2) var(--gutter);min-height:83px} /* bar is 30% taller than the original 64px; its contents keep their original sizes */
 .brand{justify-self:start;display:inline-flex;border-radius:10px}
-.brand img{display:block;width:67px;height:24px;transition:transform var(--dur) var(--ease-out)}
+.brand img{display:block;width:40px;height:24px;transition:transform var(--dur) var(--ease-out)}
 .brand:hover img{transform:rotate(-4deg) scale(1.05)}
 .site-nav ul{display:flex;justify-content:flex-end;list-style:none;margin:0;padding:0;gap:8px}
 .site-nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:var(--r-sm);color:var(--text-2);font-size:var(--fs-sm);font-weight:500;text-decoration:none;transition:color var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out)}
