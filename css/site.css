@@ -192,7 +192,7 @@ ul.ticks li::before{content:"";position:absolute;left:2px;top:20px;width:10px;he
 /* calls to action under the summary, in the top bar's font. The boxed one has the Resume button's shape
    (4px corners), filled royal with see-through letters: white text in multiply blend mode drops out to show
    the background behind the button. The other is plain ink text with an arrow. */
-.hero-cta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--sp-3) clamp(64px,12.5cqi,160px);margin-top:clamp(28px,5.5vh,56px)}
+.hero-cta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--sp-3) clamp(64px,12.5cqi,160px);margin-top:clamp(40px,9vh,96px)}
 .cta-solid,.cta-text{display:inline-flex;align-items:center;gap:10px;min-height:56px;font:600 1.125rem/1 var(--font-sans);text-decoration:none}
 .cta-solid{position:relative;padding:0 34px;border-radius:4px;background:var(--royal);color:#fff;mix-blend-mode:multiply}
 .cta-solid:hover{color:#fff;text-decoration:none} /* stays solid royal */
@@ -221,7 +221,7 @@ ul.ticks li::before{content:"";position:absolute;left:2px;top:20px;width:10px;he
 @keyframes arrow-loop{0%{transform:none;opacity:1}45%{transform:translateX(14px);opacity:0}46%{transform:translateX(-14px);opacity:0}100%{transform:none;opacity:1}}
 /* one-sentence summary under the tagline, in the top bar's font (Inter) like the name */
 /* contain:inline-size stops it widening the column, so it wraps within the tagline's width */
-.hero-summary{contain:inline-size;font:400 1.1875rem/1.5 var(--font-sans);letter-spacing:0;color:var(--text-2);opacity:.9;max-width:none;margin:clamp(28px,5.5vh,56px) 0 0;text-wrap:balance}
+.hero-summary{contain:inline-size;font:400 1.1875rem/1.5 var(--font-sans);letter-spacing:0;color:var(--text-2);opacity:.9;max-width:none;margin:clamp(28px,6.5vh,64px) 0 0;text-wrap:balance}
 /* "clearly." gets its own gradient, royal blue (top left) to light blue (bottom right).
    Gradient text is transparent, so it takes no text-shadow. The bottom padding keeps the "y" descender inside the gradient. */
 .tagline .accent{display:inline-block;padding-bottom:.14em;margin-bottom:-.14em;background:linear-gradient(135deg,#2347c5 0%,#3f74e6 55%,#7aa8f7 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
