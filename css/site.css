@@ -177,13 +177,12 @@ ul.ticks li::before{content:"";position:absolute;left:2px;top:20px;width:10px;he
 
 /* ---------- home ---------- */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-/* The name sits midway between the header and the tagline: equal margins
-   above and below it, with text-box trimmed to the letters so the gaps are
+/* The name sits just above the photo, closer to it than to the header, with text-box trimmed to the letters so the gaps are
    measured from the visible text, not the line boxes. */
 .hero{--hero-gap:clamp(32px,min(4.8vw,6.6vh),72px);display:flow-root;padding:0 var(--gutter) var(--section);min-height:min(72svh,760px)}
 .hero-in{width:100%}
 /* name on the left, in line with the logo */
-.hero-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--sp-3) var(--sp-5);margin:var(--hero-gap) 0 var(--sp-5)} /* photo and tagline both start 24px below it */
+.hero-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--sp-3) var(--sp-5);margin:calc(var(--hero-gap) + var(--sp-3)) 0 var(--sp-3)} /* sits 12px above the photo; the extra 12px on top keeps the photo where it was */
 .hero-row p{font:500 var(--fs-xs)/1.4 var(--font-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--text-2);opacity:.8;max-width:none;margin:0;text-box:trim-both cap alphabetic}
 .tagline{text-box:trim-both cap alphabetic;text-shadow:0 2px 12px rgba(20,28,46,.1),0 1px 2px rgba(20,28,46,.08);font-size:clamp(2rem,min(var(--tag-fit),15vh),8rem);line-height:1.2;letter-spacing:-.03em;text-wrap:initial;max-width:none}
 .tagline .line{display:block;white-space:nowrap}
