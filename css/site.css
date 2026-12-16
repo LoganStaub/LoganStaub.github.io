@@ -179,7 +179,7 @@ ul.ticks li::before{content:"";position:absolute;left:2px;top:20px;width:10px;he
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 /* The name sits just above the photo, closer to it than to the header, with text-box trimmed to the letters so the gaps are
    measured from the visible text, not the line boxes. */
-.hero{--hero-gap:clamp(32px,min(4.8vw,6.6vh),72px);display:flow-root;padding:0 var(--gutter) var(--section);min-height:min(72svh,760px)}
+.hero{--hero-gap:clamp(32px,min(4.8vw,6.6vh),72px);--photo-w:clamp(250px,30vw,430px);--photo-x:calc(var(--photo-w) / 2);--name-gap:var(--sp-3);display:flow-root;padding:0 var(--gutter) var(--section);min-height:min(72svh,760px)}
 .hero-in{width:100%}
 /* name on the left, in line with the logo */
 .hero-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--sp-3) var(--sp-5);margin:calc(var(--hero-gap) + var(--sp-3)) 0 var(--sp-3)} /* sits 12px above the photo; the extra 12px on top keeps the photo where it was */
@@ -228,7 +228,7 @@ ul.ticks li::before{content:"";position:absolute;left:2px;top:20px;width:10px;he
 /* portrait photo on the left, in line with the name; its top lines up with the top of the
    tagline's capitals (the tagline is trimmed to them), and it may hang below the tagline. Its shadow matches the tagline's;
    an outer box-shadow is never painted under the box, so it can't show through the see-through background. */
-.hero-body{display:grid;grid-template-columns:clamp(250px,30vw,430px) minmax(0,1fr);align-items:start}
+.hero-body{display:grid;grid-template-columns:var(--photo-w) minmax(0,1fr);align-items:start}
 /* tagline, summary and buttons: one block filling the space between the photo's right edge and the
    right margin, everything centred in it. The tagline's size follows the block's width (cqi units). */
 .hero-copy{container-type:inline-size;min-width:0;align-self:center;text-align:center;padding:0 0 0 clamp(32px,3.4vw,48px)} /* centred vertically against the photo; the left padding is the gap from the photo, and the right padding moved into it so the tagline keeps almost all of its width */
@@ -237,20 +237,25 @@ ul.ticks li::before{content:"";position:absolute;left:2px;top:20px;width:10px;he
 .hero-copy .hero-cta{justify-content:flex-start}
 .hero-photo{width:100%;aspect-ratio:4/5;margin:0;border-radius:4px;overflow:hidden;border:var(--hair) solid var(--border-2);box-shadow:0 2px 12px rgba(20,28,46,.1),0 1px 2px rgba(20,28,46,.08)}
 .hero-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-@media(max-width:1000px){.hero-body{grid-template-columns:clamp(200px,28vw,430px) minmax(0,1fr)}}
-@media(max-width:860px){.hero-body{grid-template-columns:1fr;row-gap:var(--sp-6)}.hero-photo{width:min(100%,460px);justify-self:center}.hero-copy{padding-inline:0;--tag-fit:15cqi}.hero-copy .tagline,.hero-copy .hero-summary{text-align:center}.hero-copy .hero-cta{justify-content:center}.tagline .w{display:block}.hero-row{margin-bottom:var(--hero-gap)}}
+@media(max-width:1000px){.hero{--photo-w:clamp(200px,28vw,430px)}}
+@media(max-width:860px){.hero-body{grid-template-columns:1fr;row-gap:var(--sp-6)}.hero-photo{width:min(100%,460px);justify-self:center}.hero-copy{padding-inline:0;--tag-fit:15cqi}.hero-copy .tagline,.hero-copy .hero-summary{text-align:center}.hero-copy .hero-cta{justify-content:center}.tagline .w{display:block}.hero-row{margin-bottom:var(--hero-gap)}.hero{--photo-w:min(calc(100vw - 2 * var(--gutter)),460px);--photo-x:calc((100vw - 2 * var(--gutter)) / 2);--name-gap:var(--hero-gap)}}
 /* line-by-line fade with a small rise; the mesh in js/site.js moves for the same time */
 /* opacity eases in gently (no sudden jump at the start); the rise keeps its slow settle */
-/* hero entrance: the two tagline lines, then the summary, then the buttons, each fading in and rising
-   the same way, 3.3s apiece, starting 180ms, 450ms and 750ms after the first line. The keyframes only set
-   the start, so each part fades to its own opacity (the summary rests at .9). The buttons animate one by
-   one, not as a group, so Let's connect keeps blending with the page behind it. */
+/* hero entrance: the photo (with the name above it) and the first tagline line together, then the second
+   line, the summary and the buttons, 3.3s apiece, starting 180ms, 450ms and 750ms after the first line. Text
+   fades in and rises; the photo fades in sliding from the left and turning clockwise to straight. The name turns
+   about the photo's centre (its transform-origin is measured down to it), so the two move as one piece.
+   The keyframes only set the start, so each part fades to its own opacity (the summary rests at .9, the name
+   at .8). The buttons animate one by one, not as a group, so Let's connect keeps blending with the page behind it. */
 .js .tagline .line,.js .hero-summary,.js .hero-cta>a{animation:line-fade 3.3s cubic-bezier(.4,0,.2,1) both,line-rise 3.3s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--d,150ms)}
 .js .tagline .line:nth-child(2){--d:330ms}
 .js .hero-summary{--d:600ms;--rise:14px}
 .js .hero-cta>a{--d:900ms;--rise:14px}
+.js .hero-photo,.js .hero-name{animation:line-fade 3.3s cubic-bezier(.4,0,.2,1) both,photo-in 3.3s cubic-bezier(.16,1,.3,1) both;animation-delay:150ms}
+.hero-name{transform-origin:var(--photo-x) calc(100% + var(--name-gap) + var(--photo-w) * .625)} /* the photo's centre: 4:5, so half its height is .625 x its width */
 @keyframes line-fade{from{opacity:0}}
 @keyframes line-rise{from{transform:translateY(var(--rise,.18em))}}
+@keyframes photo-in{from{transform:translateX(-56px) rotate(-4deg)}}
 /* parked hero card styles, see _parked/hero-card.html */
 .hero-card{max-width:780px}
 .card{position:relative;padding:clamp(24px,4vw,48px);border-radius:var(--r);background:var(--surface);border:var(--hair) solid var(--border-2)}
@@ -423,6 +428,6 @@ ul.ticks li::before{content:"";position:absolute;left:2px;top:20px;width:10px;he
   html,.car{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
   .rv{opacity:1!important;transform:none!important}
-  .js .tagline .line,.js .hero-summary,.js .hero-cta>a{animation:none}
+  .js .tagline .line,.js .hero-summary,.js .hero-cta>a,.js .hero-photo,.js .hero-name{animation:none}
 }
 .nf{min-height:50vh;display:flex;flex-direction:column;justify-content:center}.nf h1{margin-bottom:var(--sp-4)}
