@@ -9,12 +9,10 @@ Plain HTML, CSS and JavaScript. No build step and no dependencies.
 | `index.html` | Home: hero, 01 Work (bento), 02 About, 03 Contact |
 | `projects.html` | SRCA case study and smaller builds |
 | `resume.html` | Experience, education and skills |
-| `contact.html` | Redirects to `index.html#contact` (keeps old links working) |
 | `404.html` | Shown by GitHub Pages for missing pages |
 | `css/site.css` | All styles. Design tokens (colors, type scale, spacing, radii, motion) are at the top in `:root` |
 | `js/site.js` | Scroll-driven 3D wave background, active nav, scroll reveal, carousel, ERD tabs, copy buttons |
-| `fonts/` | Self-hosted Inter, JetBrains Mono, Space Mono and Unbounded (OFL) |
-| `_parked/` | Pieces taken off the site to rework later (not published: GitHub Pages skips folders starting with `_`) |
+| `fonts/` | Self-hosted Inter, JetBrains Mono and Unbounded (OFL) |
 | `TODO.md` | Content still needed. Search the HTML for `TODO(content)` |
 
 ## Changing the look

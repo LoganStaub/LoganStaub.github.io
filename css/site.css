@@ -7,8 +7,6 @@
 @font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:"Space Mono";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/space-mono-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Space Mono";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/space-mono-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:Unbounded;font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/unbounded-latin-400-normal.woff2) format("woff2")}
 
 /* ---------- tokens ---------- */
@@ -253,18 +251,8 @@ ul.ticks li::before{content:"";position:absolute;left:2px;top:20px;width:10px;he
 @keyframes line-fade{from{opacity:0}}
 @keyframes line-rise{from{transform:translateY(var(--rise,.18em))}}
 @keyframes photo-in{from{transform:translateX(-56px) rotate(-4deg)}}
-/* parked hero card styles, see _parked/hero-card.html */
-.hero-card{max-width:780px}
-.card{position:relative;padding:clamp(24px,4vw,48px);border-radius:var(--r);background:var(--surface);border:var(--hair) solid var(--border-2)}
-.id{display:flex;align-items:center;justify-content:space-between;gap:clamp(18px,3vw,40px);margin-bottom:var(--sp-6)}
-.id-text{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:var(--sp-3)}
-.photo{position:relative;flex:none;width:clamp(110px,26cqi,190px);aspect-ratio:1;border-radius:var(--r);overflow:hidden;border:var(--hair) solid var(--tint-blue-b);background:linear-gradient(145deg,var(--tint-blue),var(--tint-pink));box-shadow:var(--shadow);display:grid;place-items:center;color:var(--accent);font:400 clamp(40px,10cqi,68px)/1 var(--font-display)}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero-card{container-type:inline-size}
-.value{font-size:clamp(1.25rem,1.05rem + .8vw,1.5625rem);line-height:1.4;font-weight:500;color:var(--text);max-width:34ch;margin-bottom:var(--sp-3)}
-.sub{font:400 var(--fs-sm)/1.5 var(--font-mono);color:var(--text-3);margin-bottom:var(--sp-6)}
 .cta{display:flex;flex-wrap:wrap;gap:var(--sp-3)}
-@media(max-width:600px){.id{flex-direction:column;align-items:flex-start}.id-text{text-align:left;align-items:flex-start}.cta .btn{flex:1 1 auto}}
+@media(max-width:600px){.cta .btn{flex:1 1 auto}}
 
 .sec-head{margin-bottom:var(--sp-7)}
 .sec-head .lede{margin:0}

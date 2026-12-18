@@ -104,10 +104,6 @@ if(navLinks.length&&'IntersectionObserver' in window){
   secs.forEach(s=>sio.observe(s));
 }
 
-/* Profile photo: fall back to initials until img/profile.jpg exists */
-const ph=document.querySelector('.photo img');
-if(ph){const miss=()=>{ph.remove()};ph.addEventListener('error',miss);if(ph.complete&&!ph.naturalWidth)miss();}
-
 /* Screenshot carousel (projects page) */
 const car=$('car');
 if(car&&window.SHOTS){
