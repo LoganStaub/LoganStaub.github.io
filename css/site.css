@@ -143,9 +143,8 @@ ul.ticks li::before{content:"";position:absolute;left:2px;top:20px;width:10px;he
 /* Resume: royal outline, 4px corners. On hover (once per hover, 1.6s) the word slides left,
    a page icon slides in on the right, holds about a second, then leaves and the word slides back. */
 .resume-link{position:relative;justify-self:end;display:inline-flex;align-items:center;min-height:40px;padding:0 22px;border-radius:4px;border:var(--hair) solid var(--royal);color:var(--royal);font-size:var(--fs-sm);font-weight:500;text-decoration:none;transition:border-color var(--dur-fast) var(--ease-out)}
-/* hover: fills royal and the word and page icon become see-through (white in multiply blend mode drops out,
-   like Let's connect) */
-.resume-link{mix-blend-mode:multiply;transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
+/* hover: fills solid royal with white text */
+.resume-link{transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
 .resume-link:hover,.resume-link:focus-visible{background:var(--royal);color:#fff;border-color:var(--royal);text-decoration:none}
 .resume-link:hover .page,.resume-link:focus-visible .page{color:#fff}
 .resume-words{display:block}
