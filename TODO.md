@@ -3,9 +3,8 @@
 Everything below shows up on the site as a placeholder or a draft. Search the HTML for `TODO(content)` to find each spot.
 
 ## Contact details
-- [ ] **Email.** `index.html` contact section (text and `data-v` on the Copy button), plus the hidden footer link in every page. Unhide the footer `<li>` once it's real.
-- [ ] **LinkedIn URL.** Same places as the email.
-- [ ] Remove the "placeholders until real ones are added" line in the contact section.
+- [ ] **Email.** `index.html` contact section (the `mailto:` on the email icon), plus the hidden footer link in every page. Unhide the footer `<li>` once it's real.
+- [ ] **LinkedIn URL.** The LinkedIn icon in the contact section, plus the hidden footer link.
 
 ## Files
 - [x] **Headshot.** Added as `img/profile.webp` (4:5 crop, semi-transparent background kept, metadata stripped) beside the home page tagline.

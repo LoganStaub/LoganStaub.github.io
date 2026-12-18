@@ -140,23 +140,13 @@ if(tabs){
 /* Scroll reveal: content fades up a few pixels as it enters, staggered within
    a group. Skipped for reduced motion; without JS everything is visible. */
 if(!calm&&'IntersectionObserver' in window){
-  const groups=['.sec-head','.links','.brief','.nums','.built','.show','.duo','.grid2','.exp','.sk','.next .wrap'];
+  const groups=['.sec-head','.socials','.brief','.nums','.built','.show','.duo','.grid2','.exp','.sk','.next .wrap'];
   const items=[];
   document.querySelectorAll(groups.join(',')).forEach(g=>{
-        const kids=g.matches('.sec-head,.links,.show,.nums')?[g]:[...g.children];
+        const kids=g.matches('.sec-head,.socials,.show,.nums')?[g]:[...g.children];
     kids.forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--i',Math.min(i,5));items.push(el)});
   });
   const rio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');rio.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'});
   items.forEach(el=>rio.observe(el));
 }
-
-/* Copy buttons (home contact section) */
-document.addEventListener('click',async e=>{
-  const b=e.target.closest('.copy');if(!b)return;
-  const st=$('copy-status');
-  clearTimeout(b._t);
-  try{await navigator.clipboard.writeText(b.dataset.v);b.classList.add('done');b.textContent='Copied';if(st)st.textContent='Copied to clipboard'}
-  catch{b.textContent='Select to copy';if(st)st.textContent='Copy failed; select the text to copy it'}
-  b._t=setTimeout(()=>{b.classList.remove('done');b.textContent='Copy';if(st)st.textContent=''},2000);
-});
 }
