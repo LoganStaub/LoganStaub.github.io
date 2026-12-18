@@ -134,8 +134,7 @@ ul.ticks li::before{content:"";position:absolute;left:2px;top:20px;width:10px;he
    both leave 36px of space between neighbouring words and the button's edge */
 .site-head-in{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:22px;max-width:calc(var(--maxw) + 2 * var(--gutter));margin:0 auto;padding:var(--sp-2) var(--gutter);min-height:83px} /* bar is 30% taller than the original 64px; its contents keep their original sizes */
 .brand{justify-self:start;display:inline-flex;border-radius:10px}
-.brand img{display:block;width:40px;height:24px;transition:transform var(--dur) var(--ease-out)}
-.brand:hover img{transform:rotate(-4deg) scale(1.05)}
+.brand img{display:block;width:40px;height:24px}
 .site-nav ul{display:flex;justify-content:flex-end;list-style:none;margin:0;padding:0;gap:8px}
 .site-nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:var(--r-sm);color:var(--text-2);font-size:var(--fs-sm);font-weight:500;text-decoration:none;transition:color var(--dur-fast) var(--ease-out),background-color var(--dur-fast) var(--ease-out)}
 .site-nav a:hover{color:var(--text);background:var(--accent-wash)}
@@ -190,14 +189,13 @@ ul.ticks li::before{content:"";position:absolute;left:2px;top:20px;width:10px;he
 .hero-copy{--tag-fit:9.5cqi}
 /* sizes and gaps in the hero also scale with screen height, so the buttons fit above the fold on short laptop screens */
 /* calls to action under the summary, in the top bar's font. The boxed one has the Resume button's shape
-   (4px corners), filled royal with see-through letters: white text in multiply blend mode drops out to show
-   the background behind the button. The other is plain ink text with an arrow. */
+   (4px corners), solid royal with white text. The other is plain ink text with an arrow. */
 .hero-cta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--sp-3) clamp(64px,12.5cqi,160px);margin-top:clamp(40px,9vh,96px)}
 .cta-solid,.cta-text{display:inline-flex;align-items:center;gap:10px;min-height:56px;font:600 1.125rem/1 var(--font-sans);text-decoration:none}
-.cta-solid{position:relative;padding:0 34px;border-radius:4px;background:var(--royal);color:#fff;mix-blend-mode:multiply}
+.cta-solid{position:relative;padding:0 34px;border-radius:4px;background:var(--royal);color:#fff}
 .cta-solid:hover{color:#fff;text-decoration:none} /* stays solid royal */
 /* on hover (once per hover, 1.8s): the words slide left, a phone appears on the right and buzzes,
-   then it fades away and the words slide back. Phone and words are cut out of the white alike. */
+   then it fades away and the words slide back. */
 .cta-words{display:block}
 .cta-solid .ring{position:absolute;right:14px;top:50%;margin-top:-10px;opacity:0;pointer-events:none}
 .cta-solid .handset,.cta-solid .buzz{transform-box:fill-box;transform-origin:center}
