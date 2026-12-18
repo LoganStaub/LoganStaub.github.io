@@ -149,4 +149,32 @@ if(!calm&&'IntersectionObserver' in window){
   const rio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');rio.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'});
   items.forEach(el=>rio.observe(el));
 }
+
+/* Email popup: any mailto link opens a sheet that rises from the bottom, growing from small to full size
+   as it lands. It offers Send email (the mailto link) or Copy address. Without JS the links stay plain mailto. */
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="mailto:"]');if(!a||a.closest('.mail-sheet'))return;
+  e.preventDefault();
+  const addr=a.href.slice(7);
+  let d=$('mail-sheet');
+  if(!d){
+    d=document.createElement('dialog');d.id='mail-sheet';d.className='mail-sheet';d.setAttribute('aria-labelledby','mail-h');
+    d.innerHTML=`<button class="x" type="button" aria-label="Close">&times;</button>
+      <h2 id="mail-h">Email me</h2><p class="addr"></p>
+      <div class="acts"><a class="btn fill send" autofocus>Send email</a><button class="btn copy" type="button">Copy address</button></div>
+      <p class="sr-only" aria-live="polite"></p>`;
+    document.body.append(d);
+    d.querySelector('.x').onclick=()=>d.close();
+    d.addEventListener('click',ev=>{if(ev.target===d)d.close()}); // click on the backdrop
+    const cp=d.querySelector('.copy'),st=d.querySelector('[aria-live]');
+    cp.onclick=async()=>{
+      clearTimeout(cp._t);
+      try{await navigator.clipboard.writeText(d.dataset.addr);cp.textContent='Copied';st.textContent='Email address copied'}
+      catch{getSelection().selectAllChildren(d.querySelector('.addr'));cp.textContent='Press Ctrl+C to copy';st.textContent='Copy failed; the address is selected'}
+      cp._t=setTimeout(()=>{cp.textContent='Copy address';st.textContent=''},2000);
+    };
+  }
+  d.dataset.addr=addr;d.querySelector('.addr').textContent=addr;d.querySelector('.send').href='mailto:'+addr;
+  d.showModal();
+});
 }

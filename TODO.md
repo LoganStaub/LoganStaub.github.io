@@ -3,8 +3,8 @@
 Everything below shows up on the site as a placeholder or a draft. Search the HTML for `TODO(content)` to find each spot.
 
 ## Contact details
-- [ ] **Email.** `index.html` contact section (the `mailto:` on the email icon), plus the hidden footer link in every page. Unhide the footer `<li>` once it's real.
-- [ ] **LinkedIn URL.** The LinkedIn icon in the contact section, plus the hidden footer link.
+- [x] **Email.** staub.logan.r@gmail.com, in the contact section and every footer.
+- [x] **LinkedIn URL.** linkedin.com/in/logan-staub, in the contact section, every footer and the "sameAs" data.
 
 ## Files
 - [x] **Headshot.** Added as `img/profile.webp` (4:5 crop, semi-transparent background kept, metadata stripped) beside the home page tagline.
