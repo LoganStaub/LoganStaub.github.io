@@ -140,10 +140,10 @@ if(tabs){
 /* Scroll reveal: content fades up a few pixels as it enters, staggered within
    a group. Skipped for reduced motion; without JS everything is visible. */
 if(!calm&&'IntersectionObserver' in window){
-  const groups=['.sec-head','.bento','.glance','.bio','.links','.brief','.nums','.built','.show','.duo','.grid2','.exp','.sk','.next .wrap'];
+  const groups=['.sec-head','.links','.brief','.nums','.built','.show','.duo','.grid2','.exp','.sk','.next .wrap'];
   const items=[];
   document.querySelectorAll(groups.join(',')).forEach(g=>{
-        const kids=g.matches('.sec-head,.bio,.links,.show,.nums')?[g]:[...g.children];
+        const kids=g.matches('.sec-head,.links,.show,.nums')?[g]:[...g.children];
     kids.forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--i',Math.min(i,5));items.push(el)});
   });
   const rio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');rio.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'});
