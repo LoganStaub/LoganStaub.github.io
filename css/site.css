@@ -172,7 +172,8 @@ ul.ticks li::before{content:"";position:absolute;left:2px;top:20px;width:10px;he
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 /* The name sits just above the photo, closer to it than to the header, with text-box trimmed to the letters so the gaps are
    measured from the visible text, not the line boxes. */
-.hero{--hero-gap:clamp(32px,min(4.8vw,6.6vh),72px);--photo-w:clamp(250px,30vw,430px);--photo-x:calc(var(--photo-w) / 2);--name-gap:var(--sp-3);display:flow-root;padding:0 var(--gutter) var(--section);min-height:min(72svh,760px)}
+.hero{--hero-gap:clamp(32px,min(4.8vw,6.6vh),72px);--photo-w:clamp(250px,30vw,430px);--photo-x:calc(var(--photo-w) / 2);--name-gap:var(--sp-3);display:flow-root;padding:0 var(--gutter) var(--sp-7);min-height:calc(100svh - 84px)} /* fills the first screen under the 84px header, so the About header starts just below the fold */
+.hero+.band{padding-top:var(--sp-7)}
 .hero-in{width:100%}
 /* name on the left, in line with the logo */
 .hero-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--sp-3) var(--sp-5);margin:calc(var(--hero-gap) + var(--sp-3)) 0 var(--sp-3)} /* sits 12px above the photo; the extra 12px on top keeps the photo where it was */

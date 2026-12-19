@@ -6,7 +6,7 @@ Plain HTML, CSS and JavaScript. No build step and no dependencies.
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | Home: hero, 01 Work, 02 About, 03 Contact |
+| `index.html` | Home: hero, 01 About, 02 Projects, 03 Experience, Contact |
 | `projects.html` | SRCA case study and smaller builds |
 | `resume.html` | Experience, education and skills |
 | `404.html` | Shown by GitHub Pages for missing pages |
